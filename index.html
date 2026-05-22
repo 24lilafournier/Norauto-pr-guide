@@ -1,1160 +1,2026 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Norauto International — Guide Entretien Complet — Contrôle Interne & Compliance</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg:    #F6F1E9;
-  --bg2:   #EDE6D6;
-  --bg3:   #E4DAC8;
-  --bg4:   #D9CEBC;
-  --line:  #C4B89E;
-  --line2: #B0A48A;
-  --ink:  #1C1610;
-  --ink2: #4A3C28;
-  --ink3: #8A7A60;
-  /* BLEU MARINE — RH */
-  --navy:     #1A3560;
-  --navy-dim: rgba(26,53,96,0.09);
-  --navy-line:rgba(26,53,96,0.28);
-  /* ROUGE NORAUTO — accent Hiring Manager */
-  --gold:     #C0392B;
-  --gold-dim: rgba(192,57,43,0.09);
-  --gold-line:rgba(192,57,43,0.28);
-  /* BLEU ACIER — Head of Dept */
-  --steel:     #2A5F8F;
-  --steel-dim: rgba(42,95,143,0.1);
-  --steel-line:rgba(42,95,143,0.28);
-  /* ANGLAIS */
-  --sapphire:     #1E4D8C;
-  --sapphire-dim: rgba(30,77,140,0.1);
-  /* VERT OLIVE — succès */
-  --olive:     #3D6B45;
-  --olive-dim: rgba(61,107,69,0.1);
-  --olive-line:rgba(61,107,69,0.28);
-  /* BORDEAUX — danger/piège */
-  --wine:     #7A2020;
-  --wine-dim: rgba(122,32,32,0.1);
-  --wine-line:rgba(122,32,32,0.28);
-  /* TERRACOTTA — avertissement */
-  --terra:     #A0522D;
-  --terra-dim: rgba(160,82,45,0.1);
-  --terra-line:rgba(160,82,45,0.28);
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guide de préparation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  --mono:  'DM Mono', monospace;
-  --sans:  'Outfit', sans-serif;
-  --serif: 'Cormorant Garamond', serif;
-  --nav-h: 52px;
+<style>
+:root{
+  --page:#F5F1EA;
+  --surface:#FFFFFF;
+  --surface2:#FAF8F4;
+  --ink:#141210;
+  --muted:#6B6357;
+  --border:#E3DDD4;
+  --border2:#C8C0B4;
+
+  --forest:#1C3A14;
+  --forest2:#2D5E1E;
+  --forestSoft:#E8F0E3;
+  --forestLine:#4A7A35;
+
+  --ochre:#8A6510;
+  --ochreSoft:#F5EDD5;
+  --ochreLine:#D4B87A;
+
+  --red:#9B1C1C;
+  --redSoft:#F5E5E5;
+  --redLine:#DDB0B0;
+
+  --blue:#1A3FAA;
+  --blueSoft:#E8EDF8;
+  --blueLine:#8FA8D4;
+
+  --radius:4px;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14.5px; line-height: 1.68; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:'Figtree',ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.page{max-width:1120px;margin:0 auto;padding:22px 16px 72px}
 
-.progress { position: fixed; top: 0; left: 0; height: 2px; z-index: 999; background: linear-gradient(90deg, var(--navy), var(--gold)); width: 0%; transition: width 0.08s; box-shadow: 0 0 6px rgba(192,57,43,0.4); }
+/* Header */
+.hero{
+  background:var(--forest);
+  color:#F5F1EA;
+  border-radius:var(--radius);
+  padding:42px 44px 34px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 82% 24%,rgba(255,255,255,.08),transparent 42%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(245,241,234,.55);
+  margin-bottom:18px;
+}
+.hero-title{
+  font-size:clamp(36px,5vw,58px);
+  font-weight:800;
+  line-height:1.03;
+  letter-spacing:-.04em;
+  max-width:760px;
+}
+.hero-sub{
+  margin-top:18px;
+  font-size:17px;
+  color:rgba(245,241,234,.68);
+  max-width:680px;
+}
+.hero-disclaimer{
+  margin-top:12px;
+  font-size:13px;
+  color:rgba(245,241,234,.45);
+  max-width:700px;
+}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.hero-pill{
+  background:transparent;
+  border:0;
+  border-left:2px solid rgba(245,241,234,.22);
+  color:rgba(245,241,234,.78);
+  border-radius:0;
+  padding:4px 0 4px 10px;
+  font-size:13px;
+}
+.progress-area{margin-top:28px;max-width:820px}
+.progress-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:12px;
+  color:rgba(245,241,234,.55);
+  margin-bottom:8px;
+}
+.progress-track{
+  height:1px;
+  background:rgba(255,255,255,.18);
+  border-radius:0;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:#9BC984;
+  transition:width .25s ease;
+}
 
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: var(--nav-h); background: rgba(246,241,233,0.97); border-bottom: 1px solid var(--line); display: flex; align-items: center; padding: 0 28px; gap: 20px; backdrop-filter: blur(10px); }
-.nav-logo { font-family: var(--mono); font-size: 11px; color: var(--navy); font-weight: 500; letter-spacing: 0.07em; white-space: nowrap; flex-shrink: 0; }
-.nav-tabs { display: flex; gap: 2px; list-style: none; overflow-x: auto; scrollbar-width: none; flex: 1; }
-.nav-tabs::-webkit-scrollbar { display: none; }
-.nav-tab { font-family: var(--mono); font-size: 10px; padding: 5px 11px; border-radius: 4px; color: var(--ink3); text-decoration: none; letter-spacing: 0.06em; white-space: nowrap; transition: all 0.15s; cursor: pointer; border: none; background: none; }
-.nav-tab:hover { color: var(--ink); background: var(--bg3); }
-.nav-tab.active { color: var(--navy); background: var(--navy-dim); }
-.nav-badge { font-family: var(--mono); font-size: 10px; padding: 4px 10px; border-radius: 3px; background: var(--gold-dim); border: 1px solid var(--gold-line); color: var(--gold); letter-spacing: 0.05em; white-space: nowrap; flex-shrink: 0; cursor: pointer; transition: all 0.15s; }
-.nav-badge:hover { background: rgba(192,57,43,0.16); }
+/* Generic */
+.section{margin-top:22px}
+.section-spaced{margin-top:36px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:18px;
+  margin-bottom:14px;
+}
+h2{
+  font-size:28px;
+  line-height:1.1;
+  letter-spacing:-.03em;
+  font-weight:800;
+}
+.section-desc{font-size:13px;color:var(--muted);max-width:470px}
+.label{
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--forest);
+  margin-bottom:10px;
+}
+.label.red{color:var(--red)}
+p{font-size:14px;color:var(--muted);margin-bottom:10px}
+ul{padding-left:18px}
+li{font-size:14px;color:var(--muted);margin-bottom:8px}
+strong{color:inherit;font-weight:800}
 
-.hero { margin-top: var(--nav-h); padding: 60px 52px 52px; border-bottom: 1px solid var(--line); background: linear-gradient(150deg, #D4E0F0 0%, #F0D4CC 40%, #F6F1E9 68%); position: relative; overflow: hidden; }
-.hero::after { content: 'CONTROL'; position: absolute; right: -10px; top: -20px; font-family: var(--serif); font-size: 160px; font-weight: 700; color: rgba(26,53,96,0.04); line-height: 1; pointer-events: none; letter-spacing: -0.05em; }
-.hero-inner { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
-.hero-eyebrow { font-family: var(--mono); font-size: 10px; color: var(--navy); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-.hero-eyebrow::after { content: ''; width: 30px; height: 1px; background: var(--navy); opacity: 0.4; }
-.hero h1 { font-family: var(--serif); font-size: clamp(30px, 3.8vw, 54px); font-weight: 700; line-height: 1.05; color: var(--navy); margin-bottom: 14px; letter-spacing: -0.02em; }
-.hero h1 em { font-style: italic; color: var(--gold); }
-.hero-sub { font-size: 14px; color: var(--ink2); max-width: 560px; line-height: 1.72; }
-.hero-chips { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; min-width: 190px; }
-.hchip { font-family: var(--mono); font-size: 9.5px; padding: 5px 12px; border-radius: 3px; border: 1px solid var(--line2); color: var(--ink3); letter-spacing: 0.04em; white-space: nowrap; }
-.hchip.n { border-color: var(--navy-line); color: var(--navy); background: var(--navy-dim); }
-.hchip.g { border-color: var(--gold-line); color: var(--gold); background: var(--gold-dim); }
-.hchip.s { border-color: var(--steel-line); color: var(--steel); background: var(--steel-dim); }
+/* Top insights */
+.insights{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:20px;
+}
+.insight{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px 24px;
+}
+.insight .label::before{
+  content:"";
+  display:inline-block;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:currentColor;
+  margin-right:8px;
+  transform:translateY(-1px);
+}
 
-.layout { display: grid; grid-template-columns: 248px 1fr; min-height: calc(100vh - var(--nav-h)); }
+/* Urgent */
+.urgent{
+  background:var(--redSoft);
+  border:1px solid var(--redLine);
+  border-radius:var(--radius);
+  padding:24px 26px;
+}
+.urgent h2{color:var(--red);font-size:26px;margin-bottom:8px}
+.urgent p,.urgent li{color:#6F3333}
+.urgent .mini-script{
+  margin-top:16px;
+  border:1px solid var(--redLine);
+  border-radius:8px;
+  background:rgba(155,28,28,.06);
+  padding:14px 16px;
+}
 
-.sidebar { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow-y: auto; border-right: 1px solid var(--line); padding: 20px 0; background: var(--bg); scrollbar-width: none; }
-.sidebar::-webkit-scrollbar { display: none; }
-.sb-group { margin-bottom: 6px; }
-.sb-head { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 18px 3px; display: block; }
-.sh-rh { color: var(--navy); }
-.sh-hm { color: var(--gold); }
-.sh-hd { color: var(--steel); }
-.sh-en { color: var(--sapphire); }
-.sh-fin { color: var(--ink3); }
-.sb-link { display: flex; align-items: flex-start; gap: 8px; padding: 7px 18px; font-size: 11.5px; color: var(--ink3); text-decoration: none; border-left: 2px solid transparent; transition: all 0.13s; line-height: 1.35; }
-.sb-link:hover { color: var(--navy); border-left-color: var(--navy); background: var(--navy-dim); }
-.sb-link.active { color: var(--navy); border-left-color: var(--navy); background: var(--navy-dim); }
-.sb-link.hm:hover, .sb-link.hm.active { color: var(--gold); border-left-color: var(--gold); background: var(--gold-dim); }
-.sb-link.hd:hover, .sb-link.hd.active { color: var(--steel); border-left-color: var(--steel); background: var(--steel-dim); }
-.sb-link.en:hover, .sb-link.en.active { color: var(--sapphire); border-left-color: var(--sapphire); background: var(--sapphire-dim); }
-.sb-n { font-family: var(--mono); font-size: 9.5px; min-width: 16px; margin-top: 1px; flex-shrink: 0; }
-.sn-rh { color: var(--navy); }
-.sn-hm { color: var(--gold); }
-.sn-hd { color: var(--steel); }
-.sn-en { color: var(--sapphire); }
+/* English kit */
+.english-kit{
+  background:var(--forestSoft);
+  border:1px solid var(--forestLine);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.english-kit summary{
+  cursor:pointer;
+  list-style:none;
+  padding:20px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  color:var(--forest);
+  font-weight:800;
+  font-size:16px;
+}
+.english-kit summary::-webkit-details-marker{display:none}
+.kit-chevron{font-size:12px;color:var(--forest2)}
+.english-kit[open] .kit-chevron{transform:rotate(180deg)}
+.kit-body{
+  border-top:1px solid var(--forestLine);
+  padding:18px 24px 22px;
+}
+.kit-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.script{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-left:3px solid var(--forest);
+  border-radius:8px;
+  padding:13px 14px;
+  font-size:14px;
+  color:#2A241F;
+  margin-bottom:8px;
+}
+.script:last-child{margin-bottom:0}
 
-.content { padding: 44px 56px; max-width: 980px; }
+/* Parcours tabs */
+.tabs{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.tab{
+  appearance:none;
+  border:1px solid var(--border2);
+  background:var(--surface);
+  border-radius:4px;
+  padding:20px 18px 18px;
+  text-align:left;
+  min-height:138px;
+  color:var(--ink);
+}
+.tab:hover{border-color:var(--forestLine)}
+.tab.active{
+  background:var(--surface2);
+  border-color:var(--forest);
+  color:var(--ink);
+  box-shadow:inset 4px 0 0 var(--forest);
+}
+.tab-icon{
+  display:none;
+}
+.tab-title{
+  font-size:15px;
+  font-weight:800;
+  line-height:1.15;
+  margin-bottom:8px;
+  letter-spacing:.01em;
+}
+.tab p{
+  font-size:14px;
+  line-height:1.45;
+  color:var(--muted);
+  margin:0;
+}
+.tab.active p{
+  color:var(--muted);
+}
 
-.section { margin-bottom: 72px; scroll-margin-top: 72px; }
-.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.sec-tag { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
-.st-n { background: var(--navy-dim); border: 1px solid var(--navy-line); color: var(--navy); }
-.st-g { background: var(--gold-dim); border: 1px solid var(--gold-line); color: var(--gold); }
-.st-s { background: var(--steel-dim); border: 1px solid var(--steel-line); color: var(--steel); }
-.st-e { background: var(--sapphire-dim); border: 1px solid rgba(30,77,140,0.3); color: var(--sapphire); }
-.section h2 { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.1; }
+/* Onboarding */
+.onboarding-prompt{
+  margin-top:20px;
+  background:var(--forestSoft);
+  border:1px solid var(--forestLine);
+  border-radius:var(--radius);
+  padding:28px 30px;
+}
 
-.pov-banner { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 8px; margin-bottom: 20px; }
-.pov-n { background: linear-gradient(135deg, rgba(26,53,96,0.07), rgba(26,53,96,0.04)); border: 1px solid var(--navy-line); }
-.pov-g { background: linear-gradient(135deg, rgba(192,57,43,0.07), rgba(192,57,43,0.04)); border: 1px solid var(--gold-line); }
-.pov-s { background: linear-gradient(135deg, rgba(42,95,143,0.08), rgba(42,95,143,0.04)); border: 1px solid var(--steel-line); }
-.pov-icon { font-size: 22px; flex-shrink: 0; }
-.pov-text h3 { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2px; }
-.pov-text p { font-size: 12.5px; color: var(--ink2); }
-.pov-n .pov-text h3 { color: var(--navy); }
-.pov-g .pov-text h3 { color: var(--gold); }
-.pov-s .pov-text h3 { color: var(--steel); }
+/* Path summary */
+.path-summary{
+  margin-top:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:24px 26px;
+  display:grid;
+  grid-template-columns:.82fr 1.55fr;
+  gap:28px;
+}
+.path-summary h3{
+  font-size:22px;
+  font-weight:800;
+  color:var(--forest);
+  margin-bottom:10px;
+}
+.path-list{
+  list-style:none;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  counter-reset:path-counter;
+}
+.path-list.round-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.path-list li{
+  margin:0;
+  counter-increment:path-counter;
+  display:flex;
+}
+.path-list li a{
+  width:100%;
+}
+.path-list a,
+.path-list a:link,
+.path-list a:visited,
+.path-list a:hover,
+.path-list a:active,
+.path-list a:focus{
+  min-height:44px;
+  background:var(--forestSoft);
+  border:1px solid var(--forestLine);
+  border-radius:8px;
+  padding:9px 12px;
+  color:var(--forest);
+  font-size:13.5px;
+  font-weight:750;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  cursor:pointer;
+}
+.path-list a:hover{background:#DFEBDC;border-color:var(--forest)}
+.path-list a::before{
+  content:counter(path-counter);
+  width:20px;
+  height:20px;
+  border-radius:50%;
+  background:var(--forest);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  font-weight:800;
+  flex:0 0 auto;
+}
+.path-list.round-list a{
+  min-height:58px;
+  justify-content:center;
+  font-size:15px;
+  text-align:center;
+}
+.path-list.round-list a::before{content:none;display:none}
 
-.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(26,53,96,0.05); }
-.card.n { border-left: 3px solid var(--navy); }
-.card.g { border-left: 3px solid var(--gold); }
-.card.s { border-left: 3px solid var(--steel); }
-.card.o { border-left: 3px solid var(--olive); }
-.card.w { border-left: 3px solid var(--wine); }
-.card.t { border-left: 3px solid var(--terra); }
-.card-title { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
-.ct-n { color: var(--navy); }
-.ct-g { color: var(--gold); }
-.ct-s { color: var(--steel); }
-.ct-o { color: var(--olive); }
-.ct-w { color: var(--wine); }
-.ct-t { color: var(--terra); }
+/* Quick filter */
+.filter-bar{
+  display:flex;
+  gap:8px;
+  margin-top:14px;
+  margin-bottom:4px;
+  flex-wrap:wrap;
+}
+.filt{
+  font:inherit;
+  font-size:11px;
+  font-weight:800;
+  padding:6px 10px;
+  border-radius:3px;
+  border:1px solid var(--border2);
+  background:transparent;
+  color:var(--muted);
+  cursor:pointer;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.filt.active{
+  background:var(--forest);
+  border-color:var(--forest);
+  color:#F5F1EA;
+}
 
-.qa { border: 1px solid var(--line); border-radius: 7px; margin-bottom: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(26,53,96,0.05); }
-.qa-q { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; cursor: pointer; background: #fff; transition: background 0.13s; user-select: none; }
-.qa-q:hover { background: var(--bg2); }
-.qa-num { font-family: var(--mono); font-size: 9.5px; padding: 2px 7px; border-radius: 3px; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
-.qn-n { color: var(--navy); background: var(--navy-dim); border: 1px solid var(--navy-line); }
-.qn-g { color: var(--gold); background: var(--gold-dim); border: 1px solid var(--gold-line); }
-.qn-s { color: var(--steel); background: var(--steel-dim); border: 1px solid var(--steel-line); }
-.qn-e { color: var(--sapphire); background: var(--sapphire-dim); border: 1px solid rgba(30,77,140,0.28); }
-.qa-text { font-size: 13.5px; color: var(--ink); font-weight: 500; flex: 1; line-height: 1.45; }
-.qa-chev { color: var(--ink3); transition: transform 0.2s; flex-shrink: 0; margin-top: 3px; font-size: 13px; }
-.qa.open .qa-chev { transform: rotate(180deg); }
-.qa-body { display: none; padding: 18px 20px 20px; border-top: 1px solid var(--line); background: var(--bg); }
-.qa.open .qa-body { display: block; }
+/* Cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:16px;
+  margin-top:18px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;
+  display:flex;
+  flex-direction:column;
+  min-height:unset;
+}
+.card.hidden{display:none}
+.card.read{
+  opacity:.72;
+  border-color:var(--forestLine);
+  background:var(--forestSoft);
+}
+.card.full,
+#rh-risk,#manager-risk,#final-risk,
+#rh-match,#manager-match,#final-match{
+  grid-column:1/-1;
+}
+.card-body{padding:20px 22px;display:flex;flex-direction:column;height:100%}
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:12px;
+}
+.card:has(.check){cursor:pointer}
+.card:has(.check):hover{border-color:var(--forestLine)}
+.card h3{
+  font-size:21px;
+  line-height:1.18;
+  letter-spacing:-.02em;
+  font-weight:800;
+  margin-bottom:9px;
+}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.badge{
+  font-size:9px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:800;
+  border:1px solid currentColor;
+  border-radius:2px;
+  padding:3px 6px;
+  line-height:1.1;
+  background:transparent!important;
+}
+.badge.essential{color:var(--forest);border-color:rgba(28,58,20,.42)}
+.badge.complementary{color:#3F587A;border-color:rgba(63,88,122,.38)}
+.badge.context{color:var(--muted);border-color:rgba(107,99,87,.35)}
+.badge.bonus{color:var(--ochre);border-color:rgba(138,101,16,.38)}
+.badge.rh{color:var(--ochre);border-color:rgba(138,101,16,.38)}
+.badge.manager{color:#3F587A;border-color:rgba(63,88,122,.38)}
+.badge.final{color:var(--muted);border-color:rgba(107,99,87,.35)}
+.badge.warning{color:var(--red);border-color:rgba(155,28,28,.38)}
+.check{
+  appearance:none;
+  width:22px;
+  height:22px;
+  border:1.5px solid var(--border2);
+  border-radius:50%;
+  background:transparent;
+  cursor:pointer;
+  flex:0 0 auto;
+}
+.check:checked,
+.card.read .check{
+  background:var(--forest);
+  border-color:var(--forest);
+  box-shadow:inset 0 0 0 4px #fff;
+}
+.card.warning-card{background:var(--redSoft);border-color:var(--redLine)}
+.card.warning-card h3{color:var(--red)}
 
-.script { background: #EBF0F8; border: 1px solid rgba(26,53,96,0.15); border-left: 3px solid var(--navy); border-radius: 5px; padding: 14px 18px; margin: 10px 0; font-family: var(--mono); font-size: 11.5px; color: #0D2550; line-height: 1.78; white-space: pre-wrap; }
-.script.en { border-left-color: var(--sapphire); background: #EBF0F8; color: #142B5A; }
-.script.gold { border-left-color: var(--gold); background: #FAE8E6; color: #5A0A0A; }
-.script em { color: var(--ink3); font-style: normal; }
 
-.alert { padding: 12px 16px; border-radius: 5px; margin: 12px 0; font-size: 13px; line-height: 1.65; }
-.alert strong { display: block; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; margin-bottom: 5px; opacity: 0.65; }
-.al-n { background: var(--navy-dim); border: 1px solid var(--navy-line); color: #0D2550; }
-.al-g { background: var(--gold-dim); border: 1px solid var(--gold-line); color: #5A0A0A; }
-.al-s { background: var(--steel-dim); border: 1px solid var(--steel-line); color: #102840; }
-.al-o { background: var(--olive-dim); border: 1px solid var(--olive-line); color: #1A3D20; }
-.al-w { background: var(--wine-dim); border: 1px solid var(--wine-line); color: #4A0A0A; }
-.al-t { background: var(--terra-dim); border: 1px solid var(--terra-line); color: #5A2A10; }
-.al-e { background: var(--sapphire-dim); border: 1px solid rgba(30,77,140,0.28); color: #102840; }
+/* Editorial depth blocks — added for V2 */
+.card.editorial-card{
+  background:#FFFDF8;
+  border-color:var(--border2);
+}
+.card.perception-card{
+  background:var(--ochreSoft);
+  border-color:var(--ochreLine);
+}
+.card.scenario-card{
+  background:var(--surface2);
+  border-style:dashed;
+}
+.card.realjob-card{
+  background:var(--forestSoft);
+  border-color:rgba(74,122,53,.65);
+}
+.decode-block{
+  display:grid;
+  gap:12px;
+}
+.decode-row{
+  border-left:3px solid var(--forest);
+  padding-left:14px;
+}
+.perception-card .decode-row{border-left-color:var(--ochre)}
+.scenario-card .decode-row{border-left-color:var(--border2)}
+.realjob-card .decode-row{border-left-color:var(--forest)}
+.decode-kicker{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:3px;
+}
+.decode-text{
+  font-size:14px;
+  line-height:1.55;
+  color:var(--ink);
+}
+.decode-text.bad-answer{color:var(--red)}
+.decode-text.good-answer{color:var(--forest)}
+.decode-text.script-line{
+  font-style:italic;
+  color:var(--forest);
+}
 
-.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 
-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 12px 0; }
-th { font-family: var(--mono); font-size: 9px; color: var(--navy); letter-spacing: 0.07em; text-transform: uppercase; padding: 9px 12px; text-align: left; background: var(--navy-dim); border-bottom: 1px solid var(--line); }
-td { padding: 9px 12px; border-bottom: 1px solid var(--line); color: var(--ink2); vertical-align: top; line-height: 1.5; }
-tr:last-child td { border-bottom: none; }
-tr:hover td { background: rgba(26,53,96,0.03); }
+.round-separator{
+  grid-column:1/-1;
+  display:none;
+  margin-top:12px;
+  padding:14px 0 6px;
+  border-top:1px solid var(--border2);
+  color:var(--forest);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:800;
+}
+body.show-all .round-separator{display:block}
 
-.badge { display: inline-block; font-family: var(--mono); font-size: 9px; padding: 2px 8px; border-radius: 20px; font-weight: 600; letter-spacing: 0.04em; }
-.bm { background: var(--wine-dim); color: var(--wine); border: 1px solid var(--wine-line); }
-.bg { background: var(--steel-dim); color: var(--steel); border: 1px solid var(--steel-line); }
-.bo { background: var(--olive-dim); color: var(--olive); border: 1px solid var(--olive-line); }
+/* Requirement accordions */
+.exigence{
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow:hidden;
+  margin-bottom:8px;
+}
+.exigence:last-child{margin-bottom:0}
+.exigence-summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 16px;
+  cursor:pointer;
+  list-style:none;
+  font-weight:800;
+  font-size:14px;
+  color:var(--ink);
+  background:var(--surface2);
+  border:0;
+}
+.exigence-summary::-webkit-details-marker{display:none}
+.exigence[open] .exigence-summary{
+  border-bottom:1px solid var(--border);
+  background:var(--forestSoft);
+  color:var(--forest);
+}
+.exigence-chevron{
+  font-size:11px;
+  color:var(--muted);
+  flex-shrink:0;
+  transition:transform .15s ease;
+}
+.exigence[open] .exigence-chevron{
+  transform:rotate(180deg);
+  color:var(--forest);
+}
+.exigence-body{
+  padding:14px 16px;
+  display:grid;
+  gap:10px;
+}
+.exigence-row{
+  display:grid;
+  grid-template-columns:72px 1fr;
+  gap:8px;
+  align-items:start;
+  font-size:13px;
+}
+.exigence-key{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding-top:2px;
+}
+.exigence-val{color:var(--muted)}
+.exigence-oral{
+  background:var(--forestSoft);
+  border:1px solid var(--forestLine);
+  border-left:3px solid var(--forest);
+  border-radius:6px;
+  padding:10px 13px;
+  font-size:13px;
+  color:var(--forest);
+  font-style:italic;
+}
+.exigence-gap-none{color:var(--forest);font-weight:800}
+.exigence-gap-partial{color:var(--ochre);font-weight:800}
+.exigence-gap-real{color:var(--red);font-weight:800}
 
-.chklist { list-style: none; }
-.chklist li { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid rgba(26,53,96,0.08); font-size: 13px; color: var(--ink2); line-height: 1.5; }
-.chklist li:last-child { border-bottom: none; }
-.chk { width: 17px; height: 17px; border-radius: 3px; border: 1px solid var(--line2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 10px; cursor: pointer; transition: all 0.15s; }
-.chk.done { background: var(--navy); border-color: var(--navy); color: #fff; }
+/* STAR */
+.story{
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:14px 16px;
+  background:var(--surface2);
+  margin-bottom:12px;
+}
+.story:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.story h4{font-size:15px;color:var(--ink);margin-bottom:8px}
+.story p{margin-bottom:6px}
+.story:last-child{margin-bottom:0}
 
-.tl { padding-left: 24px; border-left: 2px solid var(--line); margin: 14px 0; }
-.tl-item { position: relative; margin-bottom: 18px; }
-.tl-item::before { content: ''; position: absolute; left: -31px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); border: 2px solid var(--bg2); }
-.tl-label { font-family: var(--mono); font-size: 9.5px; color: var(--navy); margin-bottom: 3px; letter-spacing: 0.05em; }
-.tl-item p { font-size: 13px; color: var(--ink2); line-height: 1.55; }
+/* Checklist */
+.checklist{list-style:none;padding-left:0}
+.checklist li{
+  display:flex;
+  gap:9px;
+  border-bottom:1px solid var(--border);
+  padding:8px 0;
+}
+.checklist input{margin-top:4px}
 
-.jd-block { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(26,53,96,0.06); }
-.jd-q { padding: 14px 20px; background: var(--navy-dim); border-left: 3px solid var(--navy); }
-.jd-q-label { font-family: var(--mono); font-size: 9px; color: var(--navy); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
-.jd-q-text { font-family: var(--serif); font-size: 14px; font-style: italic; color: #3A2A0A; line-height: 1.5; }
-.jd-body { padding: 18px 20px; background: #fff; border-top: 1px solid var(--line); }
-.decode-lbl { font-family: var(--mono); font-size: 9px; color: var(--olive); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
-.decode-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.dc-title { font-family: var(--mono); font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
-.dc-n { color: var(--navy); }
-.dc-g { color: var(--gold); }
-.dc-s { color: var(--steel); }
-.dc ul { list-style: none; }
-.dc ul li { font-size: 12px; color: var(--ink2); padding: 4px 0; border-bottom: 1px solid rgba(26,53,96,0.07); line-height: 1.5; padding-left: 10px; position: relative; }
-.dc ul li::before { content: '›'; position: absolute; left: 0; color: var(--navy); }
-.dc ul li:last-child { border-bottom: none; }
+/* Footer */
+.footer{
+  margin-top:42px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+}
 
-.match-row { display: grid; grid-template-columns: 48px 1fr 14px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid rgba(26,53,96,0.1); font-size: 12.5px; }
-.match-row:last-child { border-bottom: none; }
-.mt { font-family: var(--mono); font-size: 8.5px; padding: 2pt 6pt; border-radius: 3px; }
-.mt-m { background: var(--wine-dim); color: var(--wine); border: 1px solid var(--wine-line); }
-.mt-g { background: var(--steel-dim); color: var(--steel); border: 1px solid var(--steel-line); }
-.match-jd { color: var(--ink2); line-height: 1.45; }
-.match-arr { color: var(--ink3); text-align: center; padding-top: 1px; }
-.match-you { color: #6B4A10; font-style: italic; line-height: 1.45; }
 
-.flow { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin: 12px 0; }
-.flow-step { background: var(--bg2); border: 1px solid var(--line); border-radius: 4px; padding: 10px; }
-.flow-n { font-family: var(--mono); font-size: 9px; color: var(--navy); margin-bottom: 4px; }
-.flow-t { font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
-.flow-s { font-size: 10px; color: var(--ink3); line-height: 1.35; }
 
-.en-block { border: 1px solid rgba(30,77,140,0.22); border-radius: 8px; overflow: hidden; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(30,77,140,0.06); }
-.en-block-head { display: flex; align-items: center; gap: 12px; padding: 13px 18px; background: rgba(30,77,140,0.05); border-bottom: 1px solid rgba(30,77,140,0.12); cursor: pointer; user-select: none; transition: background 0.13s; }
-.en-block-head:hover { background: rgba(30,77,140,0.1); }
-.en-block-head .ql { font-family: var(--mono); font-size: 9.5px; color: var(--sapphire); background: rgba(30,77,140,0.1); border: 1px solid rgba(30,77,140,0.28); padding: 2px 7px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
-.en-block-head .qt { font-size: 13px; color: var(--ink); font-weight: 500; flex: 1; }
-.en-block-head .chev { color: var(--ink3); transition: transform 0.2s; font-size: 13px; }
-.en-block.open .chev { transform: rotate(180deg); }
-.en-block-body { display: none; padding: 16px 18px 18px; background: #EEF2FA; }
-.en-block.open .en-block-body { display: block; }
+/* Production helpers */
+.empty-card{display:none!important}
 
-.scroll-top { position: fixed; bottom: 24px; right: 24px; width: 40px; height: 40px; background: var(--navy); color: #fff; border: none; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; z-index: 200; box-shadow: 0 4px 14px rgba(26,53,96,0.3); }
-.scroll-top.vis { opacity: 1; }
+.entry-state{
+  margin-top:18px;
+  padding:34px 24px;
+  border:1px dashed var(--border2);
+  border-radius:4px;
+  background:rgba(255,255,255,.45);
+  text-align:center;
+}
+.entry-title{
+  font-size:18px;
+  font-weight:800;
+  color:var(--forest);
+  margin-bottom:6px;
+}
+.entry-subtitle{
+  max-width:520px;
+  margin:0 auto;
+  color:var(--muted);
+  font-size:14px;
+}
 
-hr { border: none; border-top: 1px solid var(--line); margin: 24px 0; }
+.pdf-export{margin-top:42px;display:flex;justify-content:center}
+.pdf-btn{background:var(--forest);color:#F5F1EA;border:0;border-radius:4px;padding:14px 22px;font-size:14px;font-weight:800;letter-spacing:.01em}
+.pdf-btn:hover{opacity:.92}
+.footer-meta{display:inline-block;margin-left:8px;color:var(--muted)}
+body.pdf-mode .tabs,body.pdf-mode .filter-bar,body.pdf-mode .check,body.pdf-mode .pdf-export,body.pdf-mode .entry-state{display:none!important}
+body.pdf-mode .page{max-width:1080px;padding:10px 10px 40px}
+body.pdf-mode .card,body.pdf-mode .insight,body.pdf-mode .urgent,body.pdf-mode .english-kit,body.pdf-mode .path-summary{break-inside:avoid;page-break-inside:avoid}
+body.pdf-mode .card.hidden:not(.empty-card){display:flex!important}
+body.pdf-mode .round-separator{display:block!important}
 
-@media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
-  .content { padding: 28px 20px; }
-  .hero { padding: 40px 20px 32px; }
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-chips { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
-  .g2, .g3, .decode-grid, .flow { grid-template-columns: 1fr; }
-  .match-row { grid-template-columns: 48px 1fr; }
-  .match-arr, .match-you { display: none; }
-  nav { padding: 0 16px; gap: 12px; }
-  .nav-tabs { display: none; }
+@media(max-width:900px){
+  .hero{padding:30px 22px}
+  .insights,.tabs,.path-summary,.cards,.kit-grid,.notes-grid{grid-template-columns:1fr}
+  .path-list,.path-list.round-list{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .tabs{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .tabs,.check,.filter-bar,.json-zone{display:none}
+  .hero{background:#fff;color:#111;border:1px solid #ddd}
+  .hero-sub,.hero-disclaimer,.progress-row{color:#555}
+  .hero-pill{color:#333;border-color:#ccc}
+  .card,.insight,.urgent,.english-kit{break-inside:avoid}
 }
 </style>
 </head>
+
 <body>
+<!--
+TEMPLATE PREPFRAME
+1. Générer un objet JSON GUIDE_DATA à partir du brief candidat.
+2. Coller l'objet JSON dans le script ci-dessous à la place des valeurs vides.
+3. Ne jamais utiliser eval(). Le template injecte les champs via textContent et sanitize les listes.
+4. Registre : scripts/réponses orales à la première personne ; autres textes au vouvoiement ou neutres.
+-->
 
-<div class="progress" id="prog"></div>
+<div class="page">
 
-<nav>
-  <span class="nav-logo">NORAUTO_INTL // ENTRETIEN_PREP_v1.0</span>
-  <ul class="nav-tabs">
-    <li><a class="nav-tab" href="#rh-decoder">RH — Contexte</a></li>
-    <li><a class="nav-tab" href="#rh-profil">RH — Profil</a></li>
-    <li><a class="nav-tab" href="#rh-qa">RH — Q&A</a></li>
-    <li><a class="nav-tab" href="#hm-ci">HM — CI Cours</a></li>
-    <li><a class="nav-tab" href="#hm-compliance">HM — Compliance</a></li>
-    <li><a class="nav-tab" href="#hm-qa">HM — Q&A tech</a></li>
-    <li><a class="nav-tab" href="#hd-vision">HD — Vision</a></li>
-    <li><a class="nav-tab" href="#hd-qa">HD — Q&A</a></li>
-    <li><a class="nav-tab" href="#english">🇬🇧 EN Kit</a></li>
-    <li><a class="nav-tab" href="#mapping">Mapping</a></li>
-    <li><a class="nav-tab" href="#pieges">Pièges</a></li>
-    <li><a class="nav-tab" href="#checklist">Checklist</a></li>
-  </ul>
-  <span class="nav-badge" onclick="document.getElementById('english').scrollIntoView({behavior:'smooth'})">🇬🇧 EN KIT</span>
-</nav>
-
-<div class="hero">
+<header class="hero">
   <div class="hero-inner">
-    <div>
-      <div class="hero-eyebrow">Préparation entretien — 3 perspectives — Confidentiel</div>
-      <h1>Chargée de<br><em>Contrôle Interne</em><br>Norauto International</h1>
-      <p class="hero-sub">Guide triple perspectif : RH (fit culturel & CV), Hiring Manager (technicité CI/Compliance multi-sites), Head of Department (vision risque & stratégie groupe). Plus le kit anglais pour tenir si l'entretien bascule.</p>
+    <div class="eyebrow">Préparation à l’entretien d’embauche</div>
+    <h1 class="hero-title" data-field="hero.title">Guide de préparation à l’entretien</h1>
+    <p class="hero-sub" data-field="hero.subtitle"></p>
+    <p class="hero-disclaimer" data-field="hero.disclaimer"></p>
+    <div class="hero-meta">
+      <span class="hero-pill" data-field="meta.candidate"></span>
+      <span class="hero-pill" data-field="meta.role"></span>
+      <span class="hero-pill" data-field="meta.company"></span>
     </div>
-    <div class="hero-chips">
-      <span class="hchip n">RÔLE CIBLE</span>
-      <span class="hchip">Norauto International</span>
-      <span class="hchip">Groupe Mobivia</span>
-      <span class="hchip">Villeneuve-d'Ascq</span>
-      <span class="hchip g">👁 RH + Hiring Manager</span>
-      <span class="hchip s">🏛 Head of Department</span>
-      <span class="hchip n">🇬🇧 English Kit inclus</span>
+    <div class="progress-area">
+      <div class="progress-row">
+        <span>Progression — <span id="activeLabel">Choisissez un type d'entretien pour commencer</span></span>
+        <span id="progressText">0 / 0 essentiels · 0 / 0 au total</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     </div>
   </div>
+</header>
+
+
+<section class="insights">
+  <div class="insight">
+    <div class="label">Priorités de préparation</div>
+    <ul data-list="priorities"></ul>
+  </div>
+  <div class="insight">
+    <div class="label red">Risques à anticiper</div>
+    <ul data-list="risks"></ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="urgent">
+    <div class="label red">Attention immédiate</div>
+    <h2>Avant l’entretien : vos 3 points non négociables</h2>
+    <p data-field="urgent.subtitle"></p>
+    <ul>
+      <li><strong>Positionnement :</strong> <span data-field="urgent.positioning"></span></li>
+      <li><strong>Preuve :</strong> <span data-field="urgent.proof"></span></li>
+      <li><strong>Piège :</strong> <span data-field="urgent.trap"></span></li>
+    </ul>
+    <div class="mini-script">
+      <p style="font-weight:800;color:var(--red);margin-bottom:8px;">▶ Mini-script mental</p>
+      <p data-field="urgent.miniScript"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <details class="english-kit">
+    <summary>
+      <span>🇬🇧 Préparation en anglais — à utiliser si l’entretien se déroule ou bascule en anglais</span>
+      <span class="kit-chevron">▾</span>
+    </summary>
+    <div class="kit-body">
+      <p><strong data-field="english.useCase"></strong></p>
+      <div class="kit-grid">
+        <div class="script" data-field="english.script1"></div>
+        <div class="script" data-field="english.script2"></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section class="section-spaced">
+  
+<div class="section-head" style="display:block;">
+  <h2 style="margin-bottom:10px;white-space:nowrap;">Quel type d’entretien préparez-vous ?</h2>
+  <p class="section-desc" style="max-width:none;">Choisissez le type d’échange que vous préparez. Un RH, un manager ou un dirigeant peut intervenir à plusieurs moments du processus : le filtre sert à prioriser votre préparation.</p>
 </div>
 
-<div class="layout">
-<aside class="sidebar">
-  <div class="sb-group">
-    <span class="sb-head sh-rh">👁 Perspective RH</span>
-    <a class="sb-link" href="#rh-decoder"><span class="sb-n sn-rh">R1</span>Décoder + contexte</a>
-    <a class="sb-link" href="#rh-profil"><span class="sb-n sn-rh">R2</span>Profil & fit culturel</a>
-    <a class="sb-link" href="#rh-qa"><span class="sb-n sn-rh">R3</span>6 Q&A RH scriptées</a>
-  </div>
-  <div class="sb-group">
-    <span class="sb-head sh-hm">⚙️ Hiring Manager</span>
-    <a class="sb-link hm" href="#hm-ci"><span class="sb-n sn-hm">H1</span>CI — Cours complet multi-sites</a>
-    <a class="sb-link hm" href="#hm-compliance"><span class="sb-n sn-hm">H2</span>Compliance & cadre réglementaire</a>
-    <a class="sb-link hm" href="#hm-mapping"><span class="sb-n sn-hm">H3</span>Mapping compétences</a>
-    <a class="sb-link hm" href="#hm-qa"><span class="sb-n sn-hm">H4</span>Q&A techniques</a>
-  </div>
-  <div class="sb-group">
-    <span class="sb-head sh-hd">🏛 Head of Department</span>
-    <a class="sb-link hd" href="#hd-vision"><span class="sb-n sn-hd">D1</span>Vision stratégique CI</a>
-    <a class="sb-link hd" href="#hd-norauto"><span class="sb-n sn-hd">D2</span>Norauto — contexte groupe</a>
-    <a class="sb-link hd" href="#hd-qa"><span class="sb-n sn-hd">D3</span>Q&A senior</a>
-  </div>
-  <div class="sb-group">
-    <span class="sb-head sh-en">🇬🇧 English Kit</span>
-    <a class="sb-link en" href="#english"><span class="sb-n sn-en">E1</span>Pitch & Q&A en anglais</a>
-    <a class="sb-link en" href="#safe-phrases"><span class="sb-n sn-en">E2</span>3 phrases safe</a>
-    <a class="sb-link en" href="#en-vocab"><span class="sb-n sn-en">E3</span>Vocabulaire CI / EN</a>
-  </div>
-  <div class="sb-group">
-    <span class="sb-head sh-fin">✓ Finalisation</span>
-    <a class="sb-link" href="#mapping"><span class="sb-n sn-rh">F1</span>Mapping profil → JD</a>
-    <a class="sb-link" href="#pieges"><span class="sb-n sn-rh">F2</span>Pièges à éviter</a>
-    <a class="sb-link" href="#checklist"><span class="sb-n sn-rh">F3</span>Checklist J-1 / Jour J</a>
-  </div>
-</aside>
 
-<div class="content">
-
-<!-- ════════════ R1 — DÉCODER ════════════ -->
-<section class="section" id="rh-decoder">
-  <div class="section-head">
-    <span class="sec-tag st-n">R1 — RH</span>
-    <h2>Décoder le poste — Ce que la RH cherche vraiment</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" data-filter="all">
+      <div class="tab-icon">🧭</div>
+      <div class="tab-title">Toutes les cartes</div>
+      <p>Affichez l’ensemble du guide, sans filtre ni priorisation.</p>
+    </button>
+    <button class="tab" data-filter="rh">
+      <div class="tab-icon">👤</div>
+      <div class="tab-title">RH</div>
+      <p>Préparez les questions liées à votre parcours, votre motivation et votre manière de communiquer. Ce type d'échange peut intervenir à n'importe quel stade du processus.</p>
+    </button>
+    <button class="tab" data-filter="manager">
+      <div class="tab-icon">🎯</div>
+      <div class="tab-title">Manager opérationnel</div>
+      <p>Préparez les situations métier, vos décisions concrètes et votre manière de travailler au quotidien.</p>
+    </button>
+    <button class="tab" data-filter="final">
+      <div class="tab-icon">👨‍💼</div>
+      <div class="tab-title">Final round</div>
+      <p>Préparez les échanges plus stratégiques : projection, impact attendu et maturité professionnelle.</p>
+    </button>
   </div>
-
-  <div class="pov-banner pov-n">
-    <span class="pov-icon">👁</span>
-    <div class="pov-text">
-      <h3>Perspective RH</h3>
-      <p>La RH Norauto évalue le fit culturel ("énergie collaborative, audace entrepreneuriale"), la cohérence du parcours risque/audit, et la capacité à travailler dans un environnement multi-pays sans autorité hiérarchique directe. Elle filtre les profils trop "corporate rigide" ou trop "specialist silo".</p>
+  <div class="entry-state" id="entryState">
+    <p class="entry-title">Sélectionnez le type d’entretien que vous préparez</p>
+    <p class="entry-subtitle">Chaque type d'entretien a ses propres enjeux. Choisissez celui que vous préparez.</p>
+  </div>
+<div class="path-summary" style="display:none">
+    <div>
+      <h3 id="pathTitle"></h3>
+      <p id="pathText"></p>
     </div>
+    <ol class="path-list" id="pathList"></ol>
   </div>
 
-  <div class="card n">
-    <div class="card-title ct-n">Norauto International — Ce que tu dois savoir pour paraître informé</div>
-    <table>
-      <thead><tr><th>Élément</th><th>Détail</th><th>Pourquoi c'est important en entretien</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Groupe</strong></td><td>Mobivia — leader européen de la mobilité durable. Famille Mulliez (actionnaire). Entité distincte de Norauto France.</td><td>Tu dois distinguer Norauto France vs. Norauto International (siège fonctionnel pour les 5 pays). Le poste est au niveau International.</td></tr>
-        <tr><td><strong>Périmètre</strong></td><td>France, Belgique (Auto5), Italie, Espagne, Portugal. 650+ centres, 11 000 collaborateurs.</td><td>Multi-pays = problématiques de cohérence des standards, de différences culturelles dans la mise en œuvre du CI. Montre que tu comprends ça.</td></tr>
-        <tr><td><strong>Positionnement stratégique</strong></td><td>"Accompagner la transition responsable des automobilistes" — forte dimension ESG et extra-financière.</td><td>L'offre cite expressément la "sécurité extra-financière". Prépare un angle sur le CI ESG / reporting non-financier.</td></tr>
-        <tr><td><strong>Équipe Norauto International</strong></td><td>Les équipes Intl apportent des solutions transversales : IT, Data, Commerce Digital, B2B, Value Chain. Pas une structure opérationnelle de centre auto.</td><td>Tu travailles avec des experts fonctionnels, pas des opérationnels terrain. Le CI est un service support aux entités.</td></tr>
-        <tr><td><strong>Lieu</strong></td><td>Villeneuve-d'Ascq — move FACTORY, certifié BREEAM Excellence. 3 min transports en commun.</td><td>Signal fort d'une culture RSE réelle, pas cosmétique. À mentionner si on te pose la question "pourquoi Norauto".</td></tr>
-        <tr><td><strong>Culture RH déclarée</strong></td><td>"Énergie collaborative, audace entrepreneuriale, engagement responsable, dynamisme positif."</td><td>Ne viens pas avec un discours uniquement procédural du CI. Mets en avant l'accompagnement, la pédagogie, la conviction.</td></tr>
-      </tbody>
-    </table>
+  <div id="filter-bar" class="filter-bar" style="display:none">
+    <button class="filt active" data-filt="all">Toutes</button>
+    <button class="filt" data-filt="essential">Essentiel</button>
+    <button class="filt" data-filt="complementary">Complémentaire</button>
+    <button class="filt" data-filt="bonus">Bonus</button>
+    <button class="filt" data-filt="context">Contexte</button>
   </div>
+</section>
 
-  <div class="card g">
-    <div class="card-title ct-g">Le vrai enjeu du poste — Au-delà de la JD</div>
-    <p style="color:var(--ink2);font-size:13px;margin-bottom:10px;">Norauto International cherche à <strong>harmoniser et déployer</strong> le CI dans 5 pays avec des maturités différentes. Ce n'est pas un poste de contrôle interne "standalone" — c'est un rôle de <strong>standardisation et de culture</strong>. L'axe "sensibiliser et accompagner les équipes" n'est pas secondaire : c'est le différenciant clé entre un auditeur et ce poste.</p>
-    <div class="g2" style="margin-bottom:0;">
-      <div>
-        <p style="color:var(--ink2);font-size:13px;margin-bottom:8px;"><strong style="color:var(--gold);">Ce que ça signifie :</strong> tu n'es pas là pour contrôler et sanctionner. Tu es là pour construire une culture du contrôle dans des équipes opérationnelles qui ne viennent pas du tout du monde du risque.</p>
-        <p style="color:var(--ink2);font-size:13px;"><strong style="color:var(--gold);">Le Compliance Officer :</strong> tu travailles avec lui, pas pour lui. Le poste est distinct mais coordonné. Prépare une réponse sur comment tu articules CI et Compliance.</p>
+<main class="cards" id="cards" style="display:none">
+  <div class="round-separator" data-sep="rh"><span>RH</span></div>
+
+  <article id="rh-risk" class="card warning-card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge rh">RH</span><span class="badge warning">Risque</span></div><h3>Point sensible de l'entretien</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
-      <div>
-        <p style="color:var(--ink2);font-size:13px;margin-bottom:8px;"><strong style="color:var(--gold);">La cartographie des risques :</strong> mentionnée explicitement dans la JD comme responsabilité. C'est un livrable structurant. Prépare un exemple de contribution à une cartographie.</p>
-        <p style="color:var(--ink2);font-size:13px;"><strong style="color:var(--gold);">La phrase à retenir pour l'entretien :</strong> "Mon rôle est de rendre la conformité opérationnelle — pas de produire des rapports, mais de changer des pratiques."</p>
+      <p><strong>Risque :</strong> <span data-field="paths.rh.risk.main"></span></p>
+      <p><strong>Réponse :</strong> <span data-field="paths.rh.risk.response"></span></p>
+    </div>
+  </article>
+
+  <article id="rh-company" class="card" data-track="rh" data-context="true">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge context">Contexte</span><span class="badge rh">RH</span></div><h3 data-field="paths.rh.company.title"></h3></div>
       </div>
+      <ul data-list="paths.rh.company.points"></ul>
     </div>
-  </div>
+  </article>
 
-  <div class="g2">
-    <div class="card n">
-      <div class="card-title ct-n">Ce que la RH achète</div>
-      <ul class="chklist">
-        <li><span class="chk" onclick="toggleChk(this)"></span>Parcours cohérent autour du risque, audit, conformité</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Expérience multi-pays ou multi-sites réelle</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Capacité à travailler sans autorité hiérarchique (influence)</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Anglais professionnel — environnement international</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Posture pédagogique, pas policière</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Profil qui peut construire et pas seulement appliquer</li>
-      </ul>
-    </div>
-    <div class="card t">
-      <div class="card-title ct-t">Ce que la RH craint</div>
-      <ul class="chklist">
-        <li><span class="chk" onclick="toggleChk(this)"></span>Profil trop "auditeur externe" — regard juge, pas partenaire</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Candidat qui ne sait pas distinguer CI et audit interne</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Manque de concrets — exemples flous ou génériques</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Aucun exemple de sensibilisation terrain</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Anglais surestimé (environnement 5 pays)</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Posture trop compliance pure sans ancrage opérationnel</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ R2 — PROFIL & FIT ════════════ -->
-<section class="section" id="rh-profil">
-  <div class="section-head">
-    <span class="sec-tag st-n">R2 — RH</span>
-    <h2>Profil & fit culturel — Ton positionnement</h2>
-  </div>
-
-  <div class="card n">
-    <div class="card-title ct-n">Ton fil conducteur — Le récit RH</div>
-    <div class="script">"Mon parcours de 4 ans s'est construit autour d'un fil conducteur : <em>rendre les organisations plus résilientes en ancrant le contrôle dans les pratiques réelles, pas dans les procédures.</em>
-
-Chez HSBC, j'ai développé une rigueur d'analyse et de conformité côté client — KYC/CDD sur des contreparties corporate complexes. Chez Carrefour Belgium, j'ai exercé le contrôle interne avec une logique de risque opérationnel : cartographie, évaluation sur périmètre multi-sites, reporting au Comité Exécutif, et surtout accompagnement des équipes pour qu'elles s'approprient les outils de maîtrise des risques.
-
-Ce poste chez Norauto International m'attire précisément parce qu'il combine les deux dimensions : la rigueur analytique du CI et la dimension transformation culturelle dans un réseau international. C'est exactement l'articulation dans laquelle je veux ancrer mon expertise."</div>
-  </div>
-
-  <div class="g2">
-    <div class="card g">
-      <div class="card-title ct-g">Pourquoi Norauto — 3 arguments à ne jamais oublier</div>
-      <div class="tl">
-        <div class="tl-item"><div class="tl-label">1. Le périmètre multi-pays</div><p>5 pays, 650 centres, des maturités CI différentes à harmoniser — c'est exactement le contexte le plus formateur qui existe pour un profil CI. Bien plus riche qu'un poste mono-entité.</p></div>
-        <div class="tl-item"><div class="tl-label">2. La dimension extra-financière</div><p>Norauto intègre la sécurité extra-financière dans le périmètre CI — en phase avec les enjeux CSRD et ESG. C'est une expertise rare, en avance sur le marché.</p></div>
-        <div class="tl-item"><div class="tl-label">3. L'ancrage Belgique</div><p>J'ai vécu et travaillé en Belgique avec Auto5 dans le même écosystème retail. Je connais les interlocuteurs, la culture opérationnelle, les contraintes réglementaires locales.</p></div>
+  <article id="rh-eval" class="card" data-track="rh" data-context="true">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge context">Contexte</span><span class="badge rh">RH</span></div><h3>Ce que votre interlocuteur cherche à mesurer</h3></div>
       </div>
+      <ul data-list="paths.rh.evaluation"></ul>
     </div>
-    <div class="card s">
-      <div class="card-title ct-s">Ton profil face aux critères de la JD</div>
-      <table style="margin:0;">
-        <thead><tr><th>Critère JD</th><th>Ton levier</th></tr></thead>
-        <tbody>
-          <tr><td>3 ans min CI/audit, multi-sites ou international</td><td>4 ans : HSBC, SocGen, Carrefour Belgium (VIE multi-pays)</td></tr>
-          <tr><td>Cartographie des risques</td><td>Carrefour : campagnes risque opérationnel, grille probabilité × impact</td></tr>
-          <tr><td>Recommandations et suivi plans d'action</td><td>12 findings documentés, suivi à clôture, reporting Comité Exécutif</td></tr>
-          <tr><td>Sensibilisation des équipes</td><td>Self-assessment sur 82 POS, formation terrain Carrefour</td></tr>
-          <tr><td>Conformité / Compliance</td><td>HSBC AML/KYC, SAPIN II Carrefour — double culture</td></tr>
-          <tr><td>Bon niveau d'anglais</td><td>Natif FR, courant EN (Canada — Scotiabank)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ R3 — Q&A RH ════════════ -->
-<section class="section" id="rh-qa">
-  <div class="section-head">
-    <span class="sec-tag st-n">R3 — RH</span>
-    <h2>Q&A RH — Réponses scriptées</h2>
-  </div>
 
-  <div class="pov-banner pov-n">
-    <span class="pov-icon">👁</span>
-    <div class="pov-text"><h3>Registre RH</h3><p>Conversationnel, structuré, humain. Elle veut comprendre QUI tu es et POURQUOI tu es là. Pas trop technique. Cible 60–90 secondes par réponse.</p></div>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-n">Q.R1</span><span class="qa-text">Présentez-vous en 2–3 minutes.</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="alert al-n" style="margin-top:0;"><strong>// STRUCTURE</strong>Parcours → fil conducteur risque/CI → pourquoi Norauto. Pas de liste chronologique. 2 minutes max. Chronomètre-toi.</div>
-      <div class="script">"J'ai un master en finance avec un peu plus de 4 ans d'expérience en audit, contrôle interne et conformité dans des environnements exigeants et internationaux.
-
-Mon fil conducteur est clair : j'ai toujours travaillé sur la maîtrise des risques, mais sous des angles complémentaires.
-
-J'ai commencé à la Société Générale sur des sujets de conformité client. Chez HSBC ensuite, j'étais en première ligne sur des dossiers KYC/CDD pour un portefeuille corporate — très exposée au risque réglementaire et à l'analyse de contreparties complexes. Puis chez Carrefour Belgium en VIE, je suis passée au contrôle interne opérationnel : cartographie des risques, auto-évaluations sur 82 points de vente, reporting au Comité Exécutif, et surtout accompagnement des équipes terrain pour ancrer une culture du contrôle dans les pratiques quotidiennes.
-
-Ce poste chez Norauto International m'attire parce qu'il combine précisément ce que j'ai construit : la rigueur analytique du CI et la dimension transformation — déployer des standards dans 5 pays avec des cultures opérationnelles différentes. C'est le défi que je cherche."</div>
-    </div>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-n">Q.R2</span><span class="qa-text">Pourquoi le contrôle interne — pourquoi pas rester en compliance bancaire ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"La compliance bancaire m'a donné une rigueur analytique sur le risque réglementaire — mais elle reste très sectorielle et centrée sur le client externe.
-
-Ce que le contrôle interne apporte en plus, c'est l'ancrage opérationnel : tu travailles sur les processus réels, avec les équipes terrain, pour faire évoluer les pratiques. Ce n'est pas un regard de l'extérieur — tu es à l'intérieur de l'organisation.
-
-J'ai fait ce choix délibérément en rejoignant Carrefour Belgium : passer de l'analyse de contreparties externes à la transformation interne. Et j'ai découvert que c'est là où j'ai le plus d'impact.
-
-Chez Norauto, c'est cette dimension que je veux poursuivre — mais à l'échelle internationale, avec des enjeux de cohérence et d'harmonisation entre pays qui sont infiniment plus complexes et formateurs."</div>
-    </div>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-n">Q.R3</span><span class="qa-text">Vous n'avez pas d'expérience dans le secteur automobile — est-ce un frein ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="alert al-t" style="margin-top:0;"><strong>// RÈGLE</strong>Sois directe. Ne minimise pas la question. Fais le pont sur ce que tu as réellement fait.</div>
-      <div class="script">"Je n'ai pas travaillé dans le secteur automobile, c'est exact. Mais les enjeux de contrôle interne dans un réseau de 650 centres sont structurellement identiques à ceux que j'ai traités chez Carrefour : multi-sites, cohérence des processus, autonomie locale à encadrer, risques opérationnels terrain.
-
-Les objets sont différents — des pneus plutôt que des produits alimentaires. La logique de contrôle, elle, est la même : comment tu garantis que les standards sont appliqués de façon homogène dans des points de vente qui ont chacun leur propre culture locale ?
-
-J'ai aussi vécu et travaillé en Belgique pendant mon VIE — Auto5 est dans mon radar. Et sur les 5 pays du périmètre Norauto, je connais directement les réalités opérationnelles belges.
-
-Ce que j'apporte, c'est précisément un regard neuf sur le secteur, appuyé sur une expertise solide du contrôle interne. Le label automobile, je le construis avec vous."</div>
-    </div>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-n">Q.R4</span><span class="qa-text">Comment travaillez-vous avec des équipes qui résistent au contrôle interne ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="alert al-n" style="margin-top:0;"><strong>// QUESTION CLÉ</strong>Norauto cherche quelqu'un qui "fédère et accompagne". Pas quelqu'un qui impose. Illustre par un exemple concret.</div>
-      <div class="script">"La résistance au contrôle interne est toujours légitime à un premier niveau : les équipes opérationnelles voient d'abord la contrainte, pas la valeur.
-
-Ma réponse systématique est de commencer par comprendre leur réalité avant de leur présenter la mienne. Chez Carrefour, quand je déployais les auto-évaluations sur les points de vente, j'ai d'abord passé du temps à comprendre pourquoi certains managers résistaient. La réponse était presque toujours la même : trop de charge, pas de retour visible sur leur propre fonctionnement.
-
-J'ai ajusté le format — moins de questions, focus sur ce qui leur donnait une information utile sur leur propre organisation. Le taux de complétion a fortement progressé.
-
-La clé : montrer concrètement que le CI n'est pas là pour produire un rapport qu'ils ne verront jamais, mais pour leur donner un outil de pilotage. Quand les équipes voient la valeur pour elles, la résistance tombe."</div>
-    </div>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-n">Q.R5</span><span class="qa-text">Où vous voyez-vous dans 2–3 ans ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"Dans 2–3 ans, j'ambitionne d'être une référence sur le périmètre CI international de Norauto — quelqu'un vers qui les entités se tournent spontanément pour structurer leur approche risque, pas seulement pour répondre à une demande groupe.
-
-Concrètement : avoir contribué à la maturité du dispositif dans au moins deux ou trois pays du périmètre, avoir ancré des outils et des pratiques qui survivent à mon passage, et avoir élargi mon expertise vers les enjeux extra-financiers et ESG qui sont le prochain front du CI dans les organisations comme Norauto.
-
-Norauto est une organisation en transformation — c'est aussi ce qui m'attire. Dans un contexte en mouvement, il y a naturellement de l'espace pour prendre des responsabilités plus larges."</div>
-    </div>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-n">Q.R6</span><span class="qa-text">Pourquoi quitter Carrefour Belgium — et pourquoi maintenant ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="alert al-n" style="margin-top:0;"><strong>// CONTEXTE</strong>Le VIE s'est terminé naturellement en mars/avril 2026. C'est une raison légitime — ne te justifie pas, contextualise.</div>
-      <div class="script">"Mon VIE chez Carrefour Belgium s'est terminé à son terme naturel en mars 2026 — c'est la durée contractuelle d'un VIE. Ce n'est pas un départ, c'est une étape qui se clôt.
-
-J'aurais pu chercher une opportunité en Belgique ou rentrer en France. J'ai choisi de prendre le temps de cibler précisément les postes qui correspondent au cap que je veux donner à mon parcours.
-
-Norauto International répond exactement à ce que je cherche : un rôle CI avec une dimension internationale réelle, pas cosmétique, dans une organisation qui a compris que le CI est un levier de performance et pas un centre de coût.
-
-La temporalité est donc délibérée — je préfère attendre le bon poste plutôt que de m'engager dans quelque chose qui ne m'apportera pas les conditions pour progresser."</div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ H1 — CI COURS ════════════ -->
-<section class="section" id="hm-ci">
-  <div class="section-head">
-    <span class="sec-tag st-g">H1 — Hiring Manager</span>
-    <h2>Contrôle Interne multi-sites — Cours complet opérationnel</h2>
-  </div>
-
-  <div class="pov-banner pov-g">
-    <span class="pov-icon">⚙️</span>
-    <div class="pov-text"><h3>Perspective Hiring Manager</h3><p>Il/elle évalue ta technicité CI, ta compréhension des référentiels, et ta capacité à travailler avec des équipes opérationnelles non-expertes. Il testera avec des cas concrets et des définitions précises. Ne confonds pas CI et audit interne.</p></div>
-  </div>
-
-  <div class="alert al-w"><strong>// DISTINCTION CRITIQUE À MAÎTRISER</strong>Audit interne = mission ponctuelle, indépendante, regard externe sur les dispositifs. Contrôle interne = dispositif permanent, intégré dans les processus, piloté par le management. Norauto a un Audit Groupe (mentionné dans la JD) — ton rôle est distinct et complémentaire. Ne les confonds jamais en entretien.</div>
-
-  <div class="card g">
-    <div class="card-title ct-g">Le contrôle interne — Définition et référentiels</div>
-    <p style="color:var(--ink2);font-size:13px;margin-bottom:10px;">Le contrôle interne est l'ensemble des processus, dispositifs et actions mis en place par le management pour maîtriser les risques et atteindre les objectifs de l'organisation. Il repose sur 3 objectifs fondamentaux :</p>
-    <div class="g3" style="margin-bottom:12px;">
-      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:14px;">
-        <div style="font-family:var(--mono);font-size:9px;color:var(--navy);margin-bottom:6px;">OBJECTIF 1</div>
-        <strong style="font-size:13px;">Efficacité opérationnelle</strong>
-        <p style="font-size:12px;color:var(--ink3);margin-top:4px;">Les opérations se déroulent conformément aux procédures et atteignent les objectifs fixés</p>
+  <article id="rh-realjob" class="card realjob-card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge rh">RH</span></div><h3>La réalité probable du poste</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
-      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:14px;">
-        <div style="font-family:var(--mono);font-size:9px;color:var(--navy);margin-bottom:6px;">OBJECTIF 2</div>
-        <strong style="font-size:13px;">Fiabilité de l'information</strong>
-        <p style="font-size:12px;color:var(--ink3);margin-top:4px;">Les données financières et extra-financières sont exactes et complètes</p>
+      <div data-realjob="paths.rh.realJob"></div>
+    </div>
+  </article>
+
+  <article id="rh-hidden" class="card editorial-card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge rh">RH</span></div><h3>Ce qu’ils évaluent vraiment</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
-      <div style="background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:14px;">
-        <div style="font-family:var(--mono);font-size:9px;color:var(--navy);margin-bottom:6px;">OBJECTIF 3</div>
-        <strong style="font-size:13px;">Conformité</strong>
-        <p style="font-size:12px;color:var(--ink3);margin-top:4px;">Les lois, réglementations et règles internes sont respectées</p>
+      <div data-hidden-eval="paths.rh.hiddenEvaluation"></div>
+    </div>
+  </article>
+
+  <article id="rh-perception" class="card perception-card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge warning">Perception</span></div><h3>Le doute à désamorcer</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
+      <div data-perception="paths.rh.perceptionRisks"></div>
     </div>
-    <table>
-      <thead><tr><th>Référentiel</th><th>Description</th><th>Pertinence Norauto</th></tr></thead>
-      <tbody>
-        <tr><td><strong>COSO (Committee of Sponsoring Organizations)</strong></td><td>Référentiel américain, 5 composantes : environnement de contrôle, évaluation des risques, activités de contrôle, information/communication, pilotage</td><td>Standard de facto pour les groupes internationaux. Norauto l'utilise probablement comme référence implicite.</td></tr>
-        <tr><td><strong>ISO 31000</strong></td><td>Norme internationale de management du risque — principes, cadre et processus</td><td>Peut structurer la cartographie des risques</td></tr>
-        <tr><td><strong>AMF / cadre français</strong></td><td>L'AMF publie des recommandations sur le CI pour les sociétés cotées</td><td>Mobivia/Norauto peut être soumis à des obligations de reporting CI selon son statut</td></tr>
-      </tbody>
-    </table>
-  </div>
+  </article>
 
-  <div class="card g">
-    <div class="card-title ct-g">Le cycle CI — Les 5 phases dans un réseau multi-sites</div>
-    <div class="flow">
-      <div class="flow-step"><div class="flow-n">01</div><div class="flow-t">Cartographie</div><div class="flow-s">Identifier et évaluer les risques : probabilité × impact</div></div>
-      <div class="flow-step"><div class="flow-n">02</div><div class="flow-t">Déploiement</div><div class="flow-s">Définir et implémenter les contrôles clés par processus</div></div>
-      <div class="flow-step"><div class="flow-n">03</div><div class="flow-t">Auto-évaluation</div><div class="flow-s">Campagnes d'auto-assessment avec les opérationnels terrain</div></div>
-      <div class="flow-step"><div class="flow-n">04</div><div class="flow-t">Test & findings</div><div class="flow-s">Tester l'efficacité des contrôles, documenter les écarts</div></div>
-      <div class="flow-step"><div class="flow-n">05</div><div class="flow-t">Suivi & reporting</div><div class="flow-s">Plans d'action, suivi à clôture, reporting gouvernance</div></div>
-    </div>
-  </div>
-
-  <div class="g2">
-    <div class="card g">
-      <div class="card-title ct-g">Outils CI — Ce que tu dois maîtriser</div>
-      <div class="tl">
-        <div class="tl-item"><div class="tl-label">Matrice des risques (probabilité × impact)</div><p>Outil de base de la cartographie. Tu dois savoir construire, pondérer et animer une matrice avec des équipes qui n'ont pas de culture risque.</p></div>
-        <div class="tl-item"><div class="tl-label">Self-assessment / CSA (Control Self-Assessment)</div><p>Les opérationnels évaluent eux-mêmes leurs propres contrôles sur un périmètre défini. Rôle du CI : concevoir le questionnaire, former, analyser les résultats, identifier les outliers.</p></div>
-        <div class="tl-item"><div class="tl-label">Tests de contrôles</div><p>Vérification sur pièces que les contrôles déclarés existent réellement et fonctionnent. Résultat : finding documenté avec recommandation et priorité.</p></div>
-        <div class="tl-item"><div class="tl-label">Tableau de bord CI / KCIs</div><p>Key Control Indicators — mesurer l'efficacité des contrôles clés dans le temps. Présenté à la gouvernance (Comité Audit, Direction).</p></div>
+  <article id="rh-scenario" class="card scenario-card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Simulation</span><span class="badge rh">RH</span></div><h3>Scénario d’entretien</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
+      <div data-scenario="paths.rh.scenario"></div>
     </div>
-    <div class="card g">
-      <div class="card-title ct-g">KCIs — Exemples pour un réseau retail</div>
-      <table style="margin:0;">
-        <thead><tr><th>KCI</th><th>Ce qu'il mesure</th><th>Seuil d'alerte</th></tr></thead>
-        <tbody>
-          <tr><td>Taux de complétion des auto-évaluations</td><td>% de sites ayant rendu leur CSA dans les délais</td><td>&lt;85% à la date cible</td></tr>
-          <tr><td>Taux de clôture des plans d'action</td><td>% de recommendations clôturées dans le délai prévu</td><td>&lt;70% à 90 jours</td></tr>
-          <tr><td>Score de contrôle moyen par pays</td><td>Comparaison de maturité CI entre entités</td><td>Écart &gt;20 pts entre pays</td></tr>
-          <tr><td>Findings critiques ouverts</td><td>Nb de findings priorité 1 sans plan d'action validé</td><td>&gt;2 findings critiques sans responsable</td></tr>
-          <tr><td>Couverture des processus clés</td><td>% de processus à risque élevé testés dans l'année</td><td>&lt;100% des processus critiques</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ H2 — COMPLIANCE ════════════ -->
-<section class="section" id="hm-compliance">
-  <div class="section-head">
-    <span class="sec-tag st-g">H2 — Hiring Manager</span>
-    <h2>Compliance & cadre réglementaire — Ce qu'il faut maîtriser</h2>
-  </div>
-
-  <div class="card g">
-    <div class="card-title ct-g">Compliance dans un groupe retail international — Cadre conceptuel</div>
-    <p style="color:var(--ink2);font-size:13px;margin-bottom:12px;">La compliance chez Norauto couvre les obligations légales et réglementaires applicables dans chacun des 5 pays. Le Compliance Officer (mentionné dans la JD) pilote les programmes — tu es en appui et en contribution. Distinction clé : CI = maîtriser les risques opérationnels internes ; Compliance = respecter les règles externes.</p>
-    <table>
-      <thead><tr><th>Domaine compliance</th><th>Pertinence Norauto</th><th>Lien profil</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Anticorruption (SAPIN II / loi équivalente)</strong></td><td>Obligatoire pour les groupes avec CA &gt; 100M€ et +500 salariés. Norauto = dans le scope.</td><td>Carrefour : mise en œuvre SAPIN II, cartographie des risques de corruption, formation</td></tr>
-        <tr><td><strong>RGPD / protection des données</strong></td><td>Données clients, données collaborateurs, transversalité 5 pays</td><td>Exposition en KYC/CDD HSBC — logique de protection des données personnelles</td></tr>
-        <tr><td><strong>Droit du travail multi-pays</strong></td><td>Normes sociales différentes selon les 5 pays — risque de non-conformité si standards groupe appliqués sans adaptation</td><td>VIE Belgique = connaissance du cadre social belge</td></tr>
-        <tr><td><strong>Reporting extra-financier (CSRD)</strong></td><td>La directive CSRD impose un reporting ESG consolidé — "sécurité extra-financière" dans la JD y fait référence</td><td>Nouveau domaine à positionner comme axe de développement proactif</td></tr>
-        <tr><td><strong>Concurrence / antitrust</strong></td><td>Réseaux de distribution = exposés aux risques ententes, prix imposés, pratiques commerciales déloyales</td><td>À connaître conceptuellement, pas de prétention d'expertise</td></tr>
-      </tbody>
-    </table>
-    <div class="alert al-g" style="margin-top:10px;"><strong>// PHRASE CLÉ À MÉMORISER</strong>"La compliance n'est pas le CI — mais ils se nourrissent mutuellement. Le CI identifie comment les processus échouent à respecter les règles ; la compliance définit quelles règles s'appliquent. Mon rôle est à l'interface : transformer les exigences de conformité en contrôles opérationnels concrets."</div>
-  </div>
-
-  <div class="g2">
-    <div class="card s">
-      <div class="card-title ct-s">SAPIN II — Ce que tu dois maîtriser</div>
-      <div class="tl">
-        <div class="tl-item"><div class="tl-label">8 mesures obligatoires</div><p>Code de conduite, dispositif d'alerte, cartographie des risques, procédures d'évaluation des tiers, contrôles comptables, formation, évaluation interne et contrôle par l'AFA.</p></div>
-        <div class="tl-item"><div class="tl-label">La cartographie des risques de corruption</div><p>Spécifique SAPIN II : identifier les situations d'exposition à la corruption par processus et par pays. Différente d'une cartographie risque opérationnel classique.</p></div>
-        <div class="tl-item"><div class="tl-label">Évaluation des tiers</div><p>Avant toute relation commerciale significative : évaluer les risques de corruption liés au partenaire. Logique proche du KYC — point de connexion avec ton profil HSBC.</p></div>
+  <article id="rh-match" class="card full" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge rh">RH</span></div><h3>Exigences du poste : vos preuves et réponses</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
+      <div class="exigences" data-requirements="paths.rh.requirements"></div>
     </div>
-    <div class="card s">
-      <div class="card-title ct-s">CSRD — Ce qu'il faut savoir dire</div>
-      <p style="color:var(--ink2);font-size:13px;margin-bottom:10px;">La Corporate Sustainability Reporting Directive impose aux grandes entreprises un reporting standardisé sur les enjeux ESG (environnement, social, gouvernance). Pour Norauto :</p>
-      <p style="color:var(--ink2);font-size:13px;margin-bottom:8px;"><strong>Impact CI :</strong> les données extra-financières doivent être aussi fiables que les données financières. Le CI s'étend donc aux processus de collecte et de reporting ESG.</p>
-      <p style="color:var(--ink2);font-size:13px;"><strong>Ton positionnement :</strong> ce n'est pas une expertise que tu prétends avoir — c'est un axe de développement que tu identifies comme stratégique et sur lequel tu es prêt(e) à monter en compétence rapidement.</p>
-      <div class="alert al-s" style="margin-top:8px;"><strong>// CSRD ANGLE</strong>Mentionner la CSRD montre que tu as fait ta recherche au-delà de la JD et que tu comprends les tendances de fond du CI corporate.</div>
-    </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ H3 — MAPPING COMPÉTENCES ════════════ -->
-<section class="section" id="hm-mapping">
-  <div class="section-head">
-    <span class="sec-tag st-g">H3 — Hiring Manager</span>
-    <h2>Mapping compétences techniques → JD</h2>
-  </div>
-
-  <div class="jd-block">
-    <div class="jd-q"><div class="jd-q-label">Responsabilité JD</div><div class="jd-q-text">"Déployer et harmoniser le contrôle interne selon les standards du groupe, en définissant la feuille de route et en participant à la cartographie des risques."</div></div>
-    <div class="jd-body">
-      <div class="decode-lbl">Traduction concrète + lien profil</div>
-      <div class="decode-grid">
-        <div class="dc"><div class="dc-title dc-n">Ce que ça signifie</div><ul><li>Adapter les standards groupe aux réalités locales de chaque pays</li><li>Construire ou affiner la cartographie des risques par entité</li><li>Définir une feuille de route CI à 12–24 mois par pays</li><li>Pas de reporting descendant uniquement — un dialogue itératif avec les entités</li></ul></div>
-        <div class="dc"><div class="dc-title dc-g">Au quotidien</div><ul><li>Workshop avec les responsables d'entité pour identifier les risques clés</li><li>Construction d'une matrice risques par processus avec cotation</li><li>Validation avec le management de la feuille de route CI</li><li>Suivi d'avancement trimestriel avec les correspondants locaux</li></ul></div>
-        <div class="dc"><div class="dc-title dc-s">Ton levier profil</div><ul><li>Carrefour : campagnes risque opérationnel sur 30 depts, grille prob × impact</li><li>Coordination multi-entités sans autorité hiérarchique</li><li>Reporting synthétique au Comité Exécutif = communication vers la gouvernance</li></ul></div>
+  <article id="rh-scripts" class="card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge rh">RH</span></div><h3>Scripts essentiels</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
+      <div data-scripts="paths.rh.scripts"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="jd-block">
-    <div class="jd-q"><div class="jd-q-label">Responsabilité JD</div><div class="jd-q-text">"Sensibiliser et accompagner les équipes à la culture du contrôle interne et de la gestion des risques."</div></div>
-    <div class="jd-body">
-      <div class="decode-lbl">Traduction concrète + lien profil</div>
-      <div class="decode-grid">
-        <div class="dc"><div class="dc-title dc-n">Ce que ça signifie</div><ul><li>Animer des ateliers, formations, sessions de sensibilisation</li><li>Traduire le CI en langage opérationnel (pas en jargon)</li><li>Créer des outils que les équipes terrain s'approprient réellement</li><li>Accompagner les managers dans l'auto-évaluation de leurs propres processus</li></ul></div>
-        <div class="dc"><div class="dc-title dc-g">Au quotidien</div><ul><li>Sessions de formation sur les risques clés par processus (ex. achats, caisse, stocks)</li><li>Déploiement d'un questionnaire CSA adapté au contexte retail</li><li>Création de guides pratiques par type de centre ou par pays</li></ul></div>
-        <div class="dc"><div class="dc-title dc-s">Ton levier profil</div><ul><li>Carrefour : déploiement auto-évaluation 82 POS, formation des responsables de site</li><li>Adaptation du message selon l'interlocuteur (opérationnel vs manager vs direction)</li><li>Expérience de la résistance terrain et des leviers pour la contourner</li></ul></div>
+  <article id="rh-star" class="card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Complémentaire</span><span class="badge rh">RH</span></div><h3>Récits STAR à construire</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
       </div>
+      <p>STAR = <strong>Situation</strong> : contexte ; <strong>Task</strong> : ce qu’on attendait de vous ; <strong>Action</strong> : ce que vous avez fait ; <strong>Result</strong> : résultat ou apprentissage.</p>
+      <div data-stars="paths.rh.stars"></div>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ H4 — Q&A TECHNIQUES ════════════ -->
-<section class="section" id="hm-qa">
-  <div class="section-head">
-    <span class="sec-tag st-g">H4 — Hiring Manager</span>
-    <h2>Q&A techniques — Réponses scriptées</h2>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-g">Q.H1</span><span class="qa-text">Décrivez une cartographie des risques que vous avez menée.</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="alert al-t" style="margin-top:0;"><strong>// RÈGLE</strong>Si tu n'as pas mené une cartographie de bout en bout, ne prétends pas l'avoir fait. Décris précisément ta contribution — c'est suffisant et plus crédible.</div>
-      <div class="script">"Chez Carrefour Belgium, j'ai participé à la campagne annuelle de cartographie des risques opérationnels sur le périmètre des fonctions support et des points de vente.
-
-Concrètement, mon rôle était de conduire les entretiens avec les responsables de département — une trentaine au total — pour identifier leurs risques perçus, les évaluer sur deux axes : probabilité d'occurrence et impact potentiel sur les objectifs de l'entité. J'utilisais une grille standardisée groupe, que j'adaptais au contexte opérationnel de chaque département.
-
-Le livrable principal était une matrice de chaleur consolidée par grands processus, accompagnée d'une note de synthèse pour le Comité Exécutif avec les risques prioritaires et les gaps de couverture identifiés.
-
-Ce que j'ai appris de cette expérience : la qualité d'une cartographie dépend de la qualité du dialogue avec les opérationnels. Si tu poses des questions abstraites, tu obtiens des réponses génériques. Si tu ancres les risques dans leurs réalités quotidiennes, tu obtiens des informations actionnables."</div>
+  <article id="rh-questions" class="card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Complémentaire</span><span class="badge rh">RH</span></div><h3>Questions à poser</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <ul data-list="paths.rh.questions"></ul>
     </div>
-  </div>
+  </article>
 
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-g">Q.H2</span><span class="qa-text">Comment assurez-vous le suivi des plans d'action post-finding ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"Mon processus en 4 étapes.
-
-D'abord, à la remise du finding, je m'assure que trois éléments sont formalisés avec le responsable : une action précise et mesurable (pas "améliorer le processus" mais "mettre en place un contrôle à réception avec signature"), un responsable nommé, et une date d'échéance réaliste — pas la date que je veux, celle qu'il s'engage à tenir.
-
-Ensuite, suivi à 30 et 60 jours : un point court avec le responsable, pas une réunion formelle. L'objectif est de détecter les blocages tôt — ressources, arbitrage, résistance interne — avant que le délai soit dépassé.
-
-À l'échéance, vérification sur pièces : je ne valide pas un plan d'action sur la seule déclaration du responsable. Je demande les preuves — document mis à jour, capture d'écran, email de validation interne.
-
-Si le plan d'action est en retard sans raison valide : escalade au management, documentée. Ma position : il vaut mieux une escalade formelle qu'un finding qui traine 6 mois sans être traité.
-
-Chez Carrefour, sur 12 findings remis en une campagne, 9 étaient clôturés dans le délai prévu à 90 jours."</div>
+  <article id="rh-checklist" class="card" data-track="rh">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge bonus">Bonus</span><span class="badge rh">RH</span></div><h3>Checklist de préparation</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <ul class="checklist" data-checklist="paths.rh.checklist"></ul>
     </div>
-  </div>
+  </article>
 
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-g">Q.H3</span><span class="qa-text">Comment articulerez-vous votre travail avec l'Audit Groupe et les Commissaires aux Comptes ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"L'Audit Groupe et les CAC sont des lignes de défense complémentaires au CI — pas des doublons.
+  <div class="round-separator" data-sep="manager"><span>Manager opérationnel</span></div>
 
-L'Audit Groupe réalise des missions ponctuelles indépendantes et produit ses propres recommandations. Mon rôle est double : d'abord, m'assurer que les recommandations de l'Audit sont intégrées dans mon suivi des plans d'action avec les entités — je ne les gère pas en parallèle, je les consolide. Ensuite, les résultats de mes propres contrôles CI peuvent orienter les priorités de l'Audit Groupe : si j'identifie un processus à risque élevé mal couvert, je peux recommander une mission d'audit ciblée.
-
-Avec les CAC, la relation est différente. Ils ont besoin d'une assurance sur les contrôles clés des processus financiers. Le CI peut leur fournir une documentation structurée qui réduit leur charge de travail et leur donne confiance dans la robustesse des contrôles. C'est une relation de service et de coopération — pas de surveillance réciproque.
-
-La clé est la communication proactive : ne pas attendre que l'Audit ou les CAC découvrent les problèmes. Les prévenir en amont si un risque significatif est identifié."</div>
+  <article id="manager-risk" class="card warning-card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge manager">Manager</span><span class="badge warning">Risque</span></div><h3>Point sensible de l'entretien</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <p><strong>Risque :</strong> <span data-field="paths.manager.risk.main"></span></p>
+      <p><strong>Réponse :</strong> <span data-field="paths.manager.risk.response"></span></p>
     </div>
-  </div>
+  </article>
 
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-g">Q.H4</span><span class="qa-text">Comment gérez-vous l'harmonisation CI dans un contexte multi-pays avec des réglementations locales différentes ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"C'est la tension centrale du CI international : standards groupe vs. réalités locales.
-
-Ma position de principe : le CI groupe doit définir des exigences de résultat, pas des exigences de méthode. Ce qui est non-négociable : la couverture des risques clés, la traçabilité des contrôles, le reporting vers la gouvernance. Ce qui est adaptable : la forme des outils, le calendrier des campagnes, la terminologie utilisée avec les équipes.
-
-Concrètement, j'aborde chaque nouvelle entité avec une phase de diagnostic d'abord — comprendre ce qui existe déjà, identifier les bonnes pratiques locales, évaluer la maturité. L'erreur serait d'arriver avec le framework groupe sans considérer ce que les équipes locales ont déjà construit.
-
-Ensuite, j'identifie les écarts avec le standard groupe et je travaille avec les équipes locales pour définir un plan de convergence réaliste — pas immédiat. Si le droit local impose des adaptations (ex. en matière sociale ou de données personnelles), elles sont documentées et validées avec le Compliance Officer.
-
-Chez Carrefour Belgium, j'ai appliqué cette logique : standards français comme référence, adaptation aux contraintes belges (cadre social différent, langue, réglementations locales) — sans jamais compromettre les exigences de fond."</div>
+  <article id="manager-company" class="card" data-track="manager" data-context="true">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge context">Contexte</span><span class="badge manager">Manager</span></div><h3 data-field="paths.manager.company.title"></h3></div>
+      </div>
+      <ul data-list="paths.manager.company.points"></ul>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ D1 — VISION STRATÉGIQUE ════════════ -->
-<section class="section" id="hd-vision">
-  <div class="section-head">
-    <span class="sec-tag st-s">D1 — Head of Department</span>
-    <h2>Vision stratégique du Contrôle Interne</h2>
-  </div>
-
-  <div class="pov-banner pov-s">
-    <span class="pov-icon">🏛</span>
-    <div class="pov-text"><h3>Perspective Head of Department</h3><p>Il/elle évalue ta hauteur de vue, ta compréhension des enjeux de gouvernance, et ta capacité à positionner le CI comme un levier de performance — pas uniquement comme une fonction de contrôle. Il pense en termes d'impact organisationnel et de ROI du CI.</p></div>
-  </div>
-
-  <div class="card s">
-    <div class="card-title ct-s">Le CI comme levier de performance — Ton positionnement senior</div>
-    <div class="script gold">"Le contrôle interne n'est pas une assurance contre les erreurs — c'est un outil qui permet au management de prendre des risques éclairés.
-
-Dans un réseau de 650 centres dans 5 pays, le CI n'est pas là pour uniformiser à l'extrême. Il est là pour garantir que, quelle que soit l'entité, le management dispose d'une visibilité suffisante sur ses risques pour piloter efficacement.
-
-La vraie valeur du CI se mesure à deux niveaux. D'abord à la réduction des incidents : un dispositif de contrôle efficace détecte les dérives avant qu'elles deviennent des incidents significatifs. Ensuite à la libération de l'énergie managériale : quand les processus sont maîtrisés, les managers passent moins de temps à gérer des crises et plus à piloter la performance.
-
-Ma conception du rôle : être la personne qui traduit les exigences de la gouvernance en contraintes opérationnelles acceptables — et qui traduit les réalités terrain en informations actionnables pour la direction."</div>
-  </div>
-
-  <div class="card s">
-    <div class="card-title ct-s">Les 3 messages à faire passer — coûte que coûte</div>
-    <div class="tl">
-      <div class="tl-item"><div class="tl-label">MESSAGE 1 — La logique analytique du risque opérationnel</div><p>"J'ai déjà pratiqué l'évaluation structurée des risques dans un environnement retail multi-sites — cartographie, auto-évaluations, findings documentés. La même rigueur s'applique ici, à une échelle internationale." → Ancres : 30 depts, 82 POS, 12 findings, reporting Comité Exécutif.</p></div>
-      <div class="tl-item"><div class="tl-label">MESSAGE 2 — La posture accompagnateur, pas policier</div><p>"Je conçois le CI comme un levier de confiance et de pilotage — pas comme un dispositif de surveillance. Mon rôle est de permettre au management de comprendre ses risques et d'agir dessus." → Ancre : adaptation des auto-évaluations terrain chez Carrefour pour augmenter l'adhésion.</p></div>
-      <div class="tl-item"><div class="tl-label">MESSAGE 3 — Le choix délibéré de Norauto + la dimension internationale</div><p>"Je ne viens pas par hasard. Le périmètre 5 pays, la dimension extra-financière, le moment de structuration du dispositif — tout converge vers une opportunité de construire une expertise rare sur le CI international." → Ancre : connaissance Belgique/Auto5, compréhension des enjeux CSRD.</p></div>
+  <article id="manager-eval" class="card" data-track="manager" data-context="true">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge context">Contexte</span><span class="badge manager">Manager</span></div><h3>Ce que votre interlocuteur cherche à mesurer</h3></div>
+      </div>
+      <ul data-list="paths.manager.evaluation"></ul>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ D2 — NORAUTO CONTEXTE ════════════ -->
-<section class="section" id="hd-norauto">
-  <div class="section-head">
-    <span class="sec-tag st-s">D2 — Head of Department</span>
-    <h2>Norauto — Contexte groupe à maîtriser</h2>
-  </div>
 
-  <div class="card s">
-    <div class="card-title ct-s">Mobivia / Norauto — Ce que le Head attend que tu saches</div>
-    <table>
-      <thead><tr><th>Élément</th><th>Détail</th><th>Angle CI</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Famille Mulliez</strong></td><td>Actionnaire de référence. Groupe familial privé — culture de long terme, exigence de rentabilité mais pas de pression court terme de marchés</td><td>CI doit s'inscrire dans une culture de gouvernance robuste et durable, pas dans une logique de conformité minimale</td></tr>
-        <tr><td><strong>Transition responsable</strong></td><td>Axe stratégique déclaré : accompagner les automobilistes dans la transition énergétique (véhicule électrique, mobilité douce)</td><td>Les risques liés à la transition (réglementation, compétences, supply chain) sont des risques CI émergents à cartographier</td></tr>
-        <tr><td><strong>Move FACTORY — RSE</strong></td><td>Siège certifié BREEAM, labellisé Employeur Pro Vélo — signal fort d'une culture RSE opérationnelle</td><td>La CSRD et le reporting extra-financier sont des enjeux CI réels et proches</td></tr>
-        <tr><td><strong>Équipes International</strong></td><td>Fonctions transversales (IT, Data, CI, Compliance, B2B) qui servent les 5 entités pays</td><td>Le CI International n'a pas d'autorité hiérarchique sur les entités — influence par l'expertise et la valeur ajoutée</td></tr>
-        <tr><td><strong>Auto5 Belgique</strong></td><td>Enseigne Norauto en Belgique. Contexte social et réglementaire propre (droit du travail, CCT, spécificités fiscales)</td><td>Connaissance directe = atout pour le Head — tu n'as pas besoin qu'on t'explique le contexte belge</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- ════════════ D3 — Q&A SENIOR ════════════ -->
-<section class="section" id="hd-qa">
-  <div class="section-head">
-    <span class="sec-tag st-s">D3 — Head of Department</span>
-    <h2>Q&A senior — Hauteur de vue</h2>
-  </div>
-
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-s">Q.D1</span><span class="qa-text">Quelle est votre vision du contrôle interne dans un groupe retail international en 2026 ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"Le CI dans un groupe retail international en 2026 doit répondre à trois tensions simultanées.
-
-D'abord, la tension entre harmonisation et adaptation locale. Les standards groupe sont non-négociables — la couverture des risques clés, la traçabilité, le reporting. Mais la mise en œuvre doit être adaptée aux contextes locaux, sous peine d'être rejetée par les équipes terrain.
-
-Ensuite, la tension entre CI financier classique et CI extra-financier. La CSRD impose aux grandes entreprises un reporting ESG aussi rigoureux que le reporting financier. Le CI doit s'étendre aux processus de collecte et de fiabilisation des données de durabilité — c'est un chantier qui commence maintenant.
-
-Enfin, la tension entre contrôle et agilité. Dans un secteur en transformation (électrification, mobilité douce, concurrence des pure players digitaux), les processus changent vite. Le CI doit être suffisamment agile pour couvrir les nouveaux risques sans ralentir l'organisation.
-
-Ma réponse à ces tensions : un CI basé sur les risques réels, pas sur les processus historiques — et une posture de partenaire des opérations, pas de gardien de la conformité."</div>
+  <article id="manager-realjob" class="card realjob-card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge manager">Manager</span></div><h3>La réalité probable du poste</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-realjob="paths.manager.realJob"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-s">Q.D2</span><span class="qa-text">Si vous identifiez un risque significatif que le management local refuse de traiter — comment escaladez-vous ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"Ma démarche en 3 niveaux.
-
-D'abord, je travaille à comprendre pourquoi le management local refuse. Il y a trois raisons possibles : le risque n'est pas perçu comme significatif (problème de communication ou d'évaluation), la mise en œuvre du contrôle est jugée trop coûteuse (problème de rapport coût/bénéfice), ou il y a une résistance culturelle ou politique. La réponse n'est pas la même dans les trois cas.
-
-Si après dialogue le risque reste non traité et que je considère qu'il est réel et significatif : je produis une note formelle de finding avec la qualification du risque, l'impact potentiel et les recommandations. Cette note est partagée avec le management local ET avec le Head of Department International — pas pour sanctionner, mais pour mettre la décision au bon niveau.
-
-Si le management choisit formellement d'accepter le risque résiduel : c'est leur prérogative — mais cette décision doit être documentée, signée, datée. Je ne valide pas un risque non traité sans trace écrite de la décision d'acceptation.
-
-Ce que je n'accepte pas : qu'un risque significatif reste dans l'angle mort parce qu'on a évité la conversation difficile. La valeur d'un profil CI, c'est précisément d'avoir le courage de nommer les risques — même quand ce n'est pas confortable."</div>
+  <article id="manager-hidden" class="card editorial-card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge manager">Manager</span></div><h3>Ce qu’ils évaluent vraiment</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-hidden-eval="paths.manager.hiddenEvaluation"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="qa" onclick="toggleQA(this)">
-    <div class="qa-q"><span class="qa-num qn-s">Q.D3</span><span class="qa-text">Comment priorisez-vous dans un contexte multi-pays avec des ressources limitées ?</span><span class="qa-chev">▾</span></div>
-    <div class="qa-body">
-      <div class="script">"La prioritisation est une décision de risque — pas une décision de planning.
-
-Ma méthode : je pars de la cartographie des risques groupe pour identifier les processus à criticité élevée dans chaque pays. Ce sont eux qui constituent le périmètre non-négociable d'une campagne annuelle. Sur les risques à criticité modérée ou faible, j'applique une logique de rotation : pas tous les pays la même année, mais une couverture sur 2–3 ans.
-
-Je prends aussi en compte deux facteurs conjoncturels : les signaux faibles (incidents récents, remontées terrain, findings de l'Audit Groupe) qui peuvent faire monter un risque en priorité, et les enjeux réglementaires du moment — si SAPIN II impose une revue spécifique cette année, elle prime.
-
-Le principe de fond : mieux vaut couvrir 10 processus à risque élevé de façon rigoureuse que 25 processus de façon superficielle. Un CI dilué ne protège personne.
-
-Et je suis transparente sur les choix de priorisation avec le management — les risques non couverts dans l'année doivent être visibles, documentés et assumés."</div>
+  <article id="manager-perception" class="card perception-card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge warning">Perception</span></div><h3>Le doute à désamorcer</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-perception="paths.manager.perceptionRisks"></div>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ ENGLISH KIT ════════════ -->
-<section class="section" id="english">
-  <div class="section-head">
-    <span class="sec-tag st-e">EN — Kit</span>
-    <h2>🇬🇧 English Kit — Contrôle Interne</h2>
-  </div>
-
-  <div class="card" style="border-left:3px solid var(--sapphire);background:rgba(30,77,140,0.05);">
-    <div class="card-title" style="color:var(--sapphire);">Objectif de cette section</div>
-    <p style="color:var(--ink2);font-size:13px;">La JD Norauto précise "bon niveau d'anglais" — et dans un rôle international couvrant 5 pays, l'entretien peut basculer à tout moment. Ce kit te donne ton pitch, tes Q&A clés, et les formulations de survie.</p>
-  </div>
-
-  <div class="alert al-e"><strong>// RÈGLE D'OR</strong>Si l'entretien bascule en anglais : ralentis, utilise les formulations ci-dessous. Une réponse courte et précise en anglais vaut bien mieux qu'une réponse longue et hésitante. Pas d'excuse sur ton niveau — tu t'exprimes et tu avances.</div>
-
-  <div class="card" style="border-left:3px solid var(--sapphire);">
-    <div class="card-title" style="color:var(--sapphire);">Your pitch — in English (2 min)</div>
-    <div class="script en">"My background combines four-plus years across banking compliance and operational internal control, built around one consistent goal: helping organisations manage risks before they become incidents.
-
-At HSBC, I assessed counterparty risk through KYC and CDD processes on complex corporate clients — building a rigorous, evidence-based approach to risk analysis. At Carrefour Belgium, I moved into internal control: running risk mapping across 30 departments, deploying a self-assessment framework across 82 stores, and reporting key findings directly to the Executive Committee.
-
-What I bring to Norauto is both the technical grounding — risk mapping, control testing, action plan tracking — and the change management dimension: I've experienced what it takes to build a control culture with operational teams who don't naturally think in risk terms.
-
-What draws me to this role specifically is the international scope. Harmonising internal control standards across five countries with different regulatory environments and operational cultures is exactly the kind of complex challenge where I want to build my expertise."</div>
-  </div>
-
-  <div class="en-block" onclick="toggleEN(this)">
-    <div class="en-block-head"><span class="ql">Q.EN.01</span><span class="qt">Tell me about yourself.</span><span class="chev">▾</span></div>
-    <div class="en-block-body">
-      <div class="script en">"I have around four years of experience in risk and internal control roles across banking and retail.
-
-I started in compliance at Société Générale, then moved to KYC and AML at HSBC where I was assessing corporate clients from a regulatory risk perspective.
-
-I then joined Carrefour Belgium on a VIE assignment, working on operational internal control: risk mapping, control self-assessments across retail sites, and reporting to senior management.
-
-What I'm looking for now is to bring that international scope to a group-level role — and Norauto's five-country perimeter is exactly the kind of challenge I want to take on."</div>
+  <article id="manager-scenario" class="card scenario-card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Simulation</span><span class="badge manager">Manager</span></div><h3>Scénario d’entretien</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-scenario="paths.manager.scenario"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="en-block" onclick="toggleEN(this)">
-    <div class="en-block-head"><span class="ql">Q.EN.02</span><span class="qt">What is internal control to you?</span><span class="chev">▾</span></div>
-    <div class="en-block-body">
-      <div class="script en">"Internal control is the set of processes and activities put in place by management to manage risks and achieve organisational objectives.
-
-It covers three dimensions: operational effectiveness — ensuring operations run as intended; information reliability — ensuring financial and non-financial data is accurate; and compliance — ensuring laws and internal rules are respected.
-
-For me, the key distinction is that internal control is not a policing function. It's a management tool. Its value is in enabling management to take risks with full visibility, not in preventing risk altogether."</div>
+  <article id="manager-match" class="card full" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge manager">Manager</span></div><h3>Exigences du poste : vos preuves et réponses</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div class="exigences" data-requirements="paths.manager.requirements"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="en-block" onclick="toggleEN(this)">
-    <div class="en-block-head"><span class="ql">Q.EN.03</span><span class="qt">How do you deploy internal control standards across multiple countries?</span><span class="chev">▾</span></div>
-    <div class="en-block-body">
-      <div class="script en">"My approach is to separate what is non-negotiable from what is adaptable.
-
-Non-negotiable: the coverage of key risks, the traceability of controls, and the reporting structure to governance. These are group standards and they apply everywhere.
-
-Adaptable: the format of tools, the language, the timeline, and sometimes the specific control mechanism — to account for local regulations or operational realities.
-
-In practice, I always start with a diagnostic phase: what already exists locally, what works, where the gaps are. Arriving with a group framework without understanding the local context is the fastest way to generate resistance.
-
-My experience in Belgium gave me direct exposure to this: adapting French group standards to Belgian social and regulatory constraints, without compromising the fundamental requirements."</div>
+  <article id="manager-scripts" class="card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge manager">Manager</span></div><h3>Scripts essentiels</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-scripts="paths.manager.scripts"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="en-block" onclick="toggleEN(this)">
-    <div class="en-block-head"><span class="ql">Q.EN.04</span><span class="qt">How do you handle resistance from operational teams?</span><span class="chev">▾</span></div>
-    <div class="en-block-body">
-      <div class="script en">"Resistance is almost always legitimate at first. Operational teams see the constraint before they see the value.
-
-My response is to start by understanding their reality before presenting mine. What are their constraints? What's taking up their time? What would make this tool useful for them, not just for the group?
-
-At Carrefour, when I was deploying self-assessments across retail sites, some managers were resistant because the questionnaire felt too long and disconnected from their actual concerns. I simplified it, focused it on what gave them direct insight into their own operations. Completion rates improved significantly.
-
-The principle: internal control works when people feel it helps them, not when it's imposed on them."</div>
+  <article id="manager-star" class="card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Complémentaire</span><span class="badge manager">Manager</span></div><h3>Récits STAR à construire</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <p>Pour le manager, chaque STAR doit prouver une compétence métier : contexte, rôle exact, actions concrètes, résultat.</p>
+      <div data-stars="paths.manager.stars"></div>
     </div>
-  </div>
+  </article>
 
-  <div class="en-block" onclick="toggleEN(this)">
-    <div class="en-block-head"><span class="ql">Q.EN.05</span><span class="qt">Why Norauto?</span><span class="chev">▾</span></div>
-    <div class="en-block-body">
-      <div class="script en">"Three reasons.
-
-The international scope. Five countries, different regulatory environments, different operational cultures — harmonising internal control in that context is the most formative challenge that exists at my career stage.
-
-The Belgium angle. I worked in Belgium for two years and I know the Auto5 context. I'm not coming in blind on one of the five key markets.
-
-The moment. Norauto International is building and strengthening its internal control framework — not maintaining a fixed system. Joining now means contributing to the construction, not just operating within something already done."</div>
+  <article id="manager-questions" class="card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Complémentaire</span><span class="badge manager">Manager</span></div><h3>Questions à poser</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <ul data-list="paths.manager.questions"></ul>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ 3 PHRASES SAFE ════════════ -->
-<section class="section" id="safe-phrases">
-  <div class="section-head">
-    <span class="sec-tag st-e">E2</span>
-    <h2>🎯 3 phrases safe — Graduées selon le contexte</h2>
-  </div>
-
-  <div class="card" style="border-left:3px solid var(--olive);background:var(--olive-dim);">
-    <div class="card-title ct-o">Phrase 1 — "Safe" · Niveau naturel · À placer spontanément</div>
-    <div class="script en">"Internal control in a multi-country network is fundamentally a change management challenge, not just a compliance exercise."</div>
-    <div class="script" style="border-left-color:var(--navy);">"Le contrôle interne dans un réseau multi-pays, c'est avant tout un défi de transformation culturelle — pas uniquement de conformité."</div>
-    <p style="color:var(--ink3);font-size:11.5px;margin-top:8px;">✔ Naturel &nbsp;✔ Différenciant &nbsp;✔ Montre une compréhension opérationnelle</p>
-  </div>
-
-  <div class="card" style="border-left:3px solid var(--gold);background:var(--gold-dim);">
-    <div class="card-title ct-g">Phrase 2 — "Crédibilité" · Niveau différenciant · Si tu veux monter d'un cran</div>
-    <div class="script en">"The next frontier for internal control in retail groups is extra-financial reliability — as CSRD extends the same rigour applied to financial reporting to sustainability data."</div>
-    <div class="script" style="border-left-color:var(--gold);background:#FAE8E6;color:#5A0A0A;">"Le prochain front du CI dans les groupes retail, c'est la fiabilité extra-financière — la CSRD étend aux données de durabilité la même rigueur que le reporting financier."</div>
-    <p style="color:var(--ink3);font-size:11.5px;margin-top:8px;">✔ Montre que tu as fait ta recherche &nbsp;✔ Enjeu réel pour Norauto &nbsp;✔ Différenciant</p>
-  </div>
-
-  <div class="card" style="border-left:3px solid var(--sapphire);background:var(--sapphire-dim);">
-    <div class="card-title" style="color:var(--sapphire);">Phrase 3 — "Expert" · UNIQUEMENT si on te demande sur les référentiels ou la gouvernance</div>
-    <div class="script en">"The COSO framework gives us the conceptual backbone — environment, risk assessment, control activities, information, and monitoring — but in a multi-site retail context, the real challenge is translating those five components into tools that operational managers actually use."</div>
-    <p style="color:var(--ink3);font-size:11.5px;margin-top:8px;">✔ Répond à la question &nbsp;✔ Reste ancré dans l'opérationnel &nbsp;✔ Ne récite pas COSO abstraitement</p>
-  </div>
-</section>
-
-<!-- ════════════ E3 — VOCAB ════════════ -->
-<section class="section" id="en-vocab">
-  <div class="section-head">
-    <span class="sec-tag st-e">E3</span>
-    <h2>Vocabulaire CI / Compliance — Référence anglais</h2>
-  </div>
-
-  <div class="card" style="border-left:3px solid var(--sapphire);">
-    <div class="card-title" style="color:var(--sapphire);">Core Internal Control terms in English</div>
-    <table>
-      <thead><tr><th>Term EN</th><th>Definition</th><th>Terme FR</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Internal Control</strong></td><td>Processes put in place by management to manage risks and achieve objectives</td><td>Contrôle interne</td></tr>
-        <tr><td><strong>Control Self-Assessment (CSA)</strong></td><td>Process by which operational staff assess their own controls</td><td>Auto-évaluation des contrôles</td></tr>
-        <tr><td><strong>Risk Mapping / Heat Map</strong></td><td>Visual representation of risks by probability and impact</td><td>Cartographie des risques / matrice de chaleur</td></tr>
-        <tr><td><strong>Key Control Indicator (KCI)</strong></td><td>Metric measuring the effectiveness of a key control</td><td>Indicateur clé de contrôle</td></tr>
-        <tr><td><strong>Finding</strong></td><td>Identified control gap or weakness, documented with recommendation</td><td>Finding / constat</td></tr>
-        <tr><td><strong>Remediation Plan / Action Plan</strong></td><td>Structured plan to address a finding, with owner and deadline</td><td>Plan d'action / plan de remédiation</td></tr>
-        <tr><td><strong>Three Lines of Defense</strong></td><td>Framework: 1st line = operational management, 2nd = risk/control functions, 3rd = internal audit</td><td>Trois lignes de défense</td></tr>
-        <tr><td><strong>Control Environment</strong></td><td>The tone set by management around risk and control (culture, values, governance)</td><td>Environnement de contrôle</td></tr>
-        <tr><td><strong>COSO Framework</strong></td><td>Reference framework for internal control (5 components)</td><td>Référentiel COSO</td></tr>
-        <tr><td><strong>Compliance</strong></td><td>Adherence to laws, regulations, and internal policies</td><td>Conformité / compliance</td></tr>
-        <tr><td><strong>AML / KYC</strong></td><td>Anti-Money Laundering / Know Your Customer</td><td>LCB-FT / KYC</td></tr>
-        <tr><td><strong>Residual Risk</strong></td><td>Risk remaining after controls are applied</td><td>Risque résiduel</td></tr>
-        <tr><td><strong>Inherent Risk</strong></td><td>Risk level before any controls</td><td>Risque brut / inhérent</td></tr>
-        <tr><td><strong>Escalation</strong></td><td>Formal process of raising an unresolved issue to a higher level</td><td>Escalade</td></tr>
-        <tr><td><strong>CSRD</strong></td><td>Corporate Sustainability Reporting Directive — EU ESG reporting standard</td><td>CSRD / reporting extra-financier</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="card" style="border-left:3px solid var(--sapphire);">
-    <div class="card-title" style="color:var(--sapphire);">Phrases to buy time in English</div>
-    <div class="script en" style="font-size:11px;">"That's a good question — let me structure my thinking."
-"There are a few dimensions to this. Let me address them in order."
-"If I understand correctly, you're asking about [restate] — is that right?"
-"A concrete example from my experience would be..."
-"To give you a precise answer, I'd want to make sure I understand the context."</div>
-  </div>
-</section>
-
-<!-- ════════════ F1 — MAPPING ════════════ -->
-<section class="section" id="mapping">
-  <div class="section-head">
-    <span class="sec-tag st-n">F1</span>
-    <h2>Mapping complet profil → JD</h2>
-  </div>
-
-  <div class="card">
-    <div class="jd-body" style="padding:0;">
-      <div class="match-row" style="padding-top:6px;"><span class="mt mt-m">MUST</span><span class="match-jd">Cartographie des risques + feuille de route CI</span><span class="match-arr">→</span><span class="match-you">"Carrefour : campagnes risque sur 30 depts, grille probabilité × impact, reporting synthèse Comité Exécutif"</span></div>
-      <div class="match-row"><span class="mt mt-m">MUST</span><span class="match-jd">Évaluation efficacité des dispositifs + findings</span><span class="match-arr">→</span><span class="match-you">"12 findings documentés et structurés avec plan d'action, suivi à clôture, traçabilité complète"</span></div>
-      <div class="match-row"><span class="mt mt-m">MUST</span><span class="match-jd">Suivi plans d'action (propres + Audit Groupe + CAC)</span><span class="match-arr">→</span><span class="match-you">"Suivi à 30 et 90 jours, vérification sur pièces, escalade formelle si retard — 9/12 clôturés dans les délais"</span></div>
-      <div class="match-row"><span class="mt mt-m">MUST</span><span class="match-jd">Sensibilisation et accompagnement équipes terrain</span><span class="match-arr">→</span><span class="match-you">"Déploiement auto-évaluation 82 POS, formation responsables de site, adaptation des outils pour augmenter l'adhésion"</span></div>
-      <div class="match-row"><span class="mt mt-m">MUST</span><span class="match-jd">Environnement multi-sites ou international</span><span class="match-arr">→</span><span class="match-you">"VIE Carrefour Belgium (multi-pays de fait), HSBC France, SocGen, Scotiabank Canada — 4 pays en 4 ans"</span></div>
-      <div class="match-row"><span class="mt mt-g">GOOD</span><span class="match-jd">Contribution programmes compliance / Compliance Officer</span><span class="match-arr">→</span><span class="match-you">"SAPIN II Carrefour (8 mesures, cartographie corruption, tiers), KYC/AML HSBC — double culture CI + compliance"</span></div>
-      <div class="match-row"><span class="mt mt-g">GOOD</span><span class="match-jd">Sécurité extra-financière</span><span class="match-arr">→</span><span class="match-you">"Connaissance des enjeux CSRD, positionnement comme axe de développement proactif — pas une prétention d'expertise"</span></div>
-      <div class="match-row" style="padding-bottom:6px;"><span class="mt" style="background:var(--olive-dim);color:var(--olive);border:1px solid var(--olive-line);">GÉR.</span><span class="match-jd">Secteur automobile / retail équipement</span><span class="match-arr">→</span><span class="match-you">"Aucune expérience directe — mais logique CI en réseau retail identique à Carrefour, connaissance Belgique/Auto5 directe"</span></div>
+  <article id="manager-checklist" class="card" data-track="manager">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge bonus">Bonus</span><span class="badge manager">Manager</span></div><h3>Checklist de préparation</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <ul class="checklist" data-checklist="paths.manager.checklist"></ul>
     </div>
-  </div>
-</section>
+  </article>
 
-<!-- ════════════ F2 — PIÈGES ════════════ -->
-<section class="section" id="pieges">
-  <div class="section-head">
-    <span class="sec-tag st-n">F2</span>
-    <h2>Pièges à éviter absolument</h2>
-  </div>
+  <div class="round-separator" data-sep="final"><span>Final round</span></div>
 
-  <div class="alert al-w"><strong>// PIÈGE 1 — Confondre contrôle interne et audit interne</strong>Le rôle est dans le contrôle interne opérationnel permanent. L'audit interne est mentionné dans la JD comme acteur externe (Audit Groupe). Utiliser ces termes de façon interchangeable = signal que tu ne maîtrises pas les bases. Formulation correcte : "L'audit interne vérifie ; le CI organise et prévient."</div>
-  <div class="alert al-w"><strong>// PIÈGE 2 — Se positionner uniquement comme experte compliance bancaire</strong>Ton profil HSBC est un atout — mais si tu en fais le centre de gravity de ta présentation, tu apparais comme un profil banking qui cherche à pivoter. Le centre doit être Carrefour Belgium = CI opérationnel multi-sites. HSBC est la profondeur analytique, pas le pitch principal.</div>
-  <div class="alert al-w"><strong>// PIÈGE 3 — Ignorer la dimension "culture du CI"</strong>La JD cite expressément "sensibiliser et accompagner les équipes à la culture du contrôle interne". Ne pas préparer d'exemple concret de sensibilisation terrain = manque flagrant. Prépare deux exemples STAR sur ce point.</div>
-  <div class="alert al-w"><strong>// PIÈGE 4 — Parler de "contrôle" comme un policier</strong>Norauto cherche quelqu'un qui "fédère et accompagne" — mots de la JD. Le CI n'est pas là pour bloquer ou sanctionner. Formule : "permettre au management de piloter en confiance" plutôt que "vérifier que les règles sont respectées".</div>
-  <div class="alert al-t"><strong>// PIÈGE 5 — Ne pas mentionner la CSRD / sécurité extra-financière</strong>La JD mentionne explicitement "sécurité extra-financière". Ne pas y faire référence spontanément = signal que tu n'as pas lu l'offre en détail. C'est aussi un axe de différenciation réel.</div>
-  <div class="alert al-t"><strong>// PIÈGE 6 — Justifier longuement l'absence d'expérience automobile</strong>Anticiper la question (tu l'as préparée) mais ne pas en faire un sujet. Une réponse directe, un pont sur Carrefour retail, une mention Belgique/Auto5 — et on passe à autre chose.</div>
-</section>
-
-<!-- ════════════ F3 — CHECKLIST ════════════ -->
-<section class="section" id="checklist">
-  <div class="section-head">
-    <span class="sec-tag st-n">F3</span>
-    <h2>Checklist J-1 / Jour J</h2>
-  </div>
-
-  <div class="g2">
-    <div class="card">
-      <div class="card-title ct-n">J-1 — Préparation</div>
-      <ul class="chklist">
-        <li><span class="chk" onclick="toggleChk(this)"></span>Revoir la distinction CI vs. audit interne à voix haute</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Mémoriser les 5 composantes COSO</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Préparer 3 exemples STAR : cartographie risques, suivi plan d'action, sensibilisation terrain</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Préparer le pitch FR (2 min) et EN (2 min)</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Lire le site Norauto et Mobivia — actualités récentes</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Vérifier LinkedIn des interlocuteurs si possible</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Préparer 4 questions (2 RH, 2 Hiring Manager)</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Savoir expliquer la CSRD en 3 phrases</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Tenue professionnelle — environnement corporate mais RSE = sobre et soigné</li>
-      </ul>
+  <article id="final-risk" class="card warning-card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge final">Final round</span><span class="badge warning">Risque</span></div><h3>Point sensible de l'entretien</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <p><strong>Risque :</strong> <span data-field="paths.final.risk.main"></span></p>
+      <p><strong>Réponse :</strong> <span data-field="paths.final.risk.response"></span></p>
     </div>
-    <div class="card">
-      <div class="card-title ct-n">Jour J — Exécution</div>
-      <ul class="chklist">
-        <li><span class="chk" onclick="toggleChk(this)"></span>Arriver 10 min en avance (pas 30)</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Éteindre le téléphone avant d'entrer</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Pitch : fil conducteur risque → Carrefour → Norauto International</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Chaque réponse technique : définition → exemple concret → lien profil</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Mentionner la dimension "culture du CI" au moins 1x spontanément</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Si switch anglais : ralentir, utiliser les switch phrases E3</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Poser tes questions préparées (au moins 2)</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Demander les prochaines étapes avant de partir</li>
-        <li><span class="chk" onclick="toggleChk(this)"></span>Email de remerciement dans les 24h — sobre, 3 lignes</li>
-      </ul>
+  </article>
+
+  <article id="final-company" class="card" data-track="final" data-context="true">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge context">Contexte</span><span class="badge final">Final round</span></div><h3 data-field="paths.final.company.title"></h3></div>
+      </div>
+      <ul data-list="paths.final.company.points"></ul>
     </div>
-  </div>
+  </article>
 
-  <div class="card o">
-    <div class="card-title ct-o">Tes 3 messages à faire passer — coûte que coûte</div>
-    <div class="tl">
-      <div class="tl-item"><div class="tl-label">MESSAGE 1 — La logique analytique du risque opérationnel</div><p>"J'ai déjà pratiqué l'évaluation structurée des risques dans un réseau retail multi-sites — cartographie, auto-évaluations, findings documentés. La même rigueur s'applique à Norauto, à une échelle internationale." → Ancres : 30 depts, 82 POS, 12 findings, reporting Comité Exécutif.</p></div>
-      <div class="tl-item"><div class="tl-label">MESSAGE 2 — La posture accompagnateur, pas policier</div><p>"Je conçois le CI comme un levier de confiance et de pilotage — pas comme un dispositif de surveillance. Mon rôle est de permettre au management de comprendre ses risques et d'agir dessus." → Ancre : adaptation des auto-évaluations terrain pour augmenter l'adhésion chez Carrefour.</p></div>
-      <div class="tl-item"><div class="tl-label">MESSAGE 3 — Le choix délibéré de Norauto + dimension internationale</div><p>"Je ne viens pas par hasard. 5 pays, des maturités CI différentes, la dimension extra-financière, le contexte Belgique — tout converge. C'est le poste que je voulais." → Ancre : connaissance Auto5/Belgique, compréhension des enjeux CSRD.</p></div>
+  <article id="final-eval" class="card" data-track="final" data-context="true">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge context">Contexte</span><span class="badge final">Final round</span></div><h3>Ce que votre interlocuteur cherche à mesurer</h3></div>
+      </div>
+      <ul data-list="paths.final.evaluation"></ul>
     </div>
-  </div>
+  </article>
 
-  <div class="alert al-o"><strong>// RAPPEL FINAL</strong>Tu as le bon profil pour ce rôle. Le gap secteur automobile est réel mais compensé : Carrefour = réseau retail multi-sites = logique CI identique, connaissance directe Belgique/Auto5, double expertise CI + compliance que peu de candidats ont. Ce qu'ils évaluent vraiment : ton raisonnement, ta rigueur, et ta posture face au risque. Démontre les trois — le label "Norauto", tu le construis avec eux.</div>
-</section>
 
-</div><!-- /content -->
-</div><!-- /layout -->
+  <article id="final-realjob" class="card realjob-card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge final">Final round</span></div><h3>La réalité probable du poste</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-realjob="paths.final.realJob"></div>
+    </div>
+  </article>
 
-<button class="scroll-top" id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <article id="final-hidden" class="card editorial-card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge final">Final round</span></div><h3>Ce qu’ils évaluent vraiment</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-hidden-eval="paths.final.hiddenEvaluation"></div>
+    </div>
+  </article>
 
+  <article id="final-perception" class="card perception-card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge warning">Perception</span></div><h3>Le doute à désamorcer</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-perception="paths.final.perceptionRisks"></div>
+    </div>
+  </article>
+
+  <article id="final-scenario" class="card scenario-card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Simulation</span><span class="badge final">Final round</span></div><h3>Scénario d’entretien</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-scenario="paths.final.scenario"></div>
+    </div>
+  </article>
+
+  <article id="final-match" class="card full" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge final">Final round</span></div><h3>Exigences du poste : vos preuves et réponses</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div class="exigences" data-requirements="paths.final.requirements"></div>
+    </div>
+  </article>
+
+  <article id="final-scripts" class="card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge essential">Essentiel</span><span class="badge final">Final round</span></div><h3>Scripts essentiels</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <div data-scripts="paths.final.scripts"></div>
+    </div>
+  </article>
+
+  <article id="final-star" class="card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Complémentaire</span><span class="badge final">Final round</span></div><h3>Récits STAR à construire</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <p>En final round, la STAR doit montrer l’impact, pas seulement l’exécution.</p>
+      <div data-stars="paths.final.stars"></div>
+    </div>
+  </article>
+
+  <article id="final-questions" class="card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge complementary">Complémentaire</span><span class="badge final">Final round</span></div><h3>Questions à poser</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <ul data-list="paths.final.questions"></ul>
+    </div>
+  </article>
+
+  <article id="final-checklist" class="card" data-track="final">
+    <div class="card-body">
+      <div class="card-top">
+        <div><div class="badges"><span class="badge bonus">Bonus</span><span class="badge final">Final round</span></div><h3>Checklist de préparation</h3></div>
+        <input class="check" type="checkbox" aria-label="Carte lue">
+      </div>
+      <ul class="checklist" data-checklist="paths.final.checklist"></ul>
+    </div>
+  </article>
+</main>
+
+
+
+<div class="pdf-export"><button id="downloadPdfBtn" class="pdf-btn" type="button">Enregistrer votre guide en PDF</button></div>
+<div class="footer">Prepframe — Document privé, usage candidat exclusif. <span class="footer-meta">Généré le <span data-field="meta.generatedAt"></span></span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-YcsIPGdhPK4P/uRWYvU+Ou12ddflDHSJVY2CIW3+0V+FDutJQUGB8C89ep5T5BESgfD0JUx8D4Lr5s+OAH4oVg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-window.addEventListener('scroll', () => {
-  const el = document.documentElement;
-  const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
-  document.getElementById('prog').style.width = pct + '%';
-  document.getElementById('st').classList.toggle('vis', el.scrollTop > 400);
-});
+/*
+  ==============================
+  ZONE JSON À REMPLIR — INVISIBLE CÔTÉ CANDIDAT
+  ==============================
+  Coller / remplacer ici l'objet GUIDE_DATA généré pour le candidat.
+  Ne pas ajouter de HTML dans les valeurs : injection via textContent uniquement.
+*/
+const GUIDE_DATA = {
+  "hero": {
+    "title": "Guide de préparation à l'entretien",
+    "subtitle": "Guide privé de préparation au poste de Contrôleur Interne en CDI chez Norauto International, basé à Villeneuve-d'Ascq.",
+    "disclaimer": "Ce document repose sur l'analyse de la fiche de poste, du CV transmis et des informations disponibles publiquement. Il ne constitue pas une vérité établie : certains éléments sont des hypothèses de travail à confirmer directement en entretien."
+  },
+  "meta": {
+    "version": "3.0.0",
+    "generatedAt": "",
+    "candidate": "Candidat : Lila Fournier",
+    "role": "Poste : Contrôleur Interne",
+    "company": "Entreprise : Norauto International (via Fed Finance)"
+  },
+  "priorities": [
+    "Démontrer la continuité logique entre Carrefour Belgique (VIE) et ce poste CDI en contrôle interne : même référentiel COSO, même logique risque.",
+    "Préparer des exemples concrets de conduite du changement et de sensibilisation des équipes opérationnelles à la culture contrôle.",
+    "Anticiper la question du secteur automobile : articuler votre capacité d'adaptation sectorielle depuis grande distribution et banque."
+  ],
+  "risks": [
+    "Expérience en contrôle interne concentrée sur un seul poste (Carrefour Belgique, ~2 ans) : risque perçu de manque de maturité opérationnelle.",
+    "Aucune expérience explicite dans le secteur automobile : le recruteur pourrait douter de l'adéquation sectorielle.",
+    "Statut VIE récemment terminé : le recruteur pourrait s'interroger sur la stabilité et la disponibilité immédiate."
+  ],
+  "urgent": {
+    "subtitle": "Articuler la cohérence du parcours, prouver la conduite de missions autonomes et préparer le virage sectoriel automobile.",
+    "positioning": "Éviter le positionnement 'junior en reconversion' — affirmer une trajectoire construite vers le contrôle interne dès 2019.",
+    "proof": "Préparer le récit des 7 missions Carrefour Belgique avec résultats qualitatifs et taux de remédiation de 80 %.",
+    "trap": "Ancrer chaque réponse sur un exemple concret issu de votre expérience, avec situation, action et résultat mesurable ou observable.",
+    "miniScript": "J'ai construit une trajectoire cohérente vers le contrôle interne depuis six ans. Je suis opérationnelle, j'ai conduit des missions en autonomie et je sais travailler en environnement transverse. Ce poste est la suite logique de ce parcours."
+  },
+  "english": {
+    "useCase": "English may be tested given the role includes international travel and group-level workshops in a multinational context.",
+    "script1": "I have conducted internal control missions in French and English across Belgium and France, working with cross-functional teams on COSO-based assessments.",
+    "script2": "During my VIE at Carrefour Belgium, I contributed to cross-country workshops on Sapin II compliance, which required active communication in English."
+  },
+  "pathSummary": {
+    "all": "Affichez l'ensemble du guide pour revoir les priorités, les risques, les scripts, les récits STAR et les questions à préparer.",
+    "rh": "Le RH évalue la cohérence du parcours VIE → CDI, la motivation sectorielle automobile et la maturité relationnelle d'une candidate multipaïs.",
+    "manager": "Le manager opérationnel évalue la capacité à mener des missions de contrôle en autonomie, à challenger les processus et à livrer des recommandations actionnables.",
+    "final": "Le décisionnaire final évalue la vision risque, la posture transverse et la capacité à contribuer à la structuration de la fonction contrôle interne du groupe."
+  },
+  "paths": {
+    "rh": {
+      "risk": {
+        "main": "Le parcours multi-pays et multi-secteurs (banque, grande distribution, Canada) peut sembler dispersé plutôt que construit.",
+        "response": "Chaque expérience renforce une compétence complémentaire : KYC/conformité en banque, contrôle opérationnel en distribution, autonomie internationale en VIE."
+      },
+      "company": {
+        "title": "Ce que vous devez savoir sur Norauto avant l'entretien RH",
+        "points": [
+          "Norauto est un groupe international de centres auto présent dans une dizaine de pays, filiale du groupe Mobivia : l'environnement multi-sites est central.",
+          "Le poste est rattaché au pôle Risk & Compliance dans une équipe de 4 personnes : contexte PME du département, exigences de polyvalence et d'autonomie.",
+          "Des déplacements internationaux sont prévus 3-4 fois par an : votre expérience Belgique/Canada et votre anglais courant sont des atouts à valoriser explicitement.",
+          "À vérifier avant l'entretien : le périmètre exact des pays couverts par l'équipe Risk & Compliance et le niveau de maturité du dispositif contrôle interne actuel."
+        ]
+      },
+      "evaluation": [
+        "Cohérence et lisibilité du parcours : la progression banque → grande distribution → contrôle interne doit sembler intentionnelle.",
+        "Motivation sectorielle : pourquoi l'automobile et Norauto, et non un autre secteur ou une banque.",
+        "Stabilité et disponibilité : clarifier la fin du VIE et la disponibilité immédiate pour un CDI à Villeneuve-d'Ascq."
+      ],
+      "realJob": {
+        "reality": "Poste CDI cadre 38h, équipe de 4 personnes, rattaché Risk & Compliance, avec déplacements internationaux 3-4 fois/an.",
+        "constraint": "Environnement multi-sites et multi-pays : exige autonomie, adaptabilité et capacité à travailler sans processus entièrement standardisés.",
+        "implication": "Votre expérience VIE à Carrefour Belgique (périmètre 15 départements, workshops inter-pays) est directement transposable à ce contexte."
+      },
+      "hiddenEvaluation": {
+        "question": "Pourquoi quitter la banque pour la grande distribution, puis postuler dans l'automobile ?",
+        "realTest": "Le recruteur teste si le parcours est subi ou construit, et si la candidate sait en articuler la logique sans hésitation.",
+        "badAnswer": "J'ai saisi les opportunités qui se présentaient. La banque ne me convenait plus et le VIE était une belle occasion.",
+        "goodAnswer": "J'ai choisi chaque étape pour renforcer une compétence précise : la conformité en banque, le contrôle opérationnel en distribution. L'automobile est le prochain environnement complexe où je veux appliquer cette base."
+      },
+      "perceptionRisks": {
+        "risk": "Le recruteur RH pourrait percevoir la candidate comme 'en transition' plutôt que 'en progression intentionnelle'.",
+        "why": "Un parcours international et multi-sectoriel sans narratif clair peut inquiéter sur l'engagement futur et la durée en poste.",
+        "fix": "Mon parcours est construit autour d'une conviction : maîtriser le contrôle interne dans des environnements complexes. Ce poste en est la suite directe."
+      },
+      "scenario": {
+        "situation": "Le RH vous demande de vous présenter en 3 minutes et d'expliquer pourquoi vous postulez ici plutôt que dans une banque.",
+        "badPosture": "Lister chronologiquement les expériences sans fil conducteur, finir par 'j'aime les nouveaux défis'.",
+        "goodPosture": "Ouvrir sur la compétence construite (contrôle interne / gestion des risques), nommer deux expériences clés, conclure sur Norauto comme cible logique.",
+        "line": "Je ne cherche pas un secteur, je cherche un environnement où le contrôle interne a un impact réel sur la performance opérationnelle."
+      },
+      "requirements": [
+        {
+          "requirement": "Bac +5 en finance, gestion des risques ou audit avec 3 ans minimum en contrôle interne.",
+          "proof": "Master Finance Paris 1 Panthéon-Sorbonne (2022) + environ 2 ans de contrôle interne effectif à Carrefour Belgique (2024-2026).",
+          "gap": "L'expérience contrôle interne stricto sensu est d'environ 2 ans, légèrement en deçà des 3 ans requis. À compenser par la qualité des missions.",
+          "gapLevel": "partial",
+          "oralResponse": "Mon Master Finance de Paris 1 et mes deux ans de missions COSO chez Carrefour Belgique couvrent l'essentiel. Les expériences antérieures en banque complètent la vision risque."
+        },
+        {
+          "requirement": "Aptitudes relationnelles pour accompagner les équipes et renforcer la culture contrôle interne.",
+          "proof": "Coordination de RCSA sur 15 départements et contribution à des workshops inter-pays Sapin II mentionnés explicitement dans le CV.",
+          "gap": "Le CV ne précise pas de rôle de conduite du changement formel ni de formation dispensée : à préparer avec un exemple oral.",
+          "gapLevel": "partial",
+          "oralResponse": "Lors de mes missions chez Carrefour Belgique, j'ai travaillé avec 15 départements différents. J'ai appris à adapter mon discours selon l'interlocuteur pour que les recommandations soient comprises et mises en œuvre."
+        }
+      ],
+      "scripts": [
+        "Depuis six ans, j'ai construit une expertise en contrôle interne et gestion des risques, d'abord en banque sur les volets KYC et conformité, puis en deuxième ligne chez Carrefour Belgique où j'ai piloté 7 missions COSO en autonomie. Je cherche aujourd'hui un environnement multi-pays où cette expertise produit un impact direct.",
+        "Ce qui m'attire chez Norauto, c'est la dimension internationale et la taille de l'équipe : 4 personnes dans un grand groupe, ça signifie polyvalence, proximité avec le terrain et contribution réelle à la structuration du dispositif. C'est exactement le contexte dans lequel je suis efficace."
+      ],
+      "stars": [
+        {
+          "title": "Missions COSO Carrefour Belgique",
+          "situation": "Prise de poste en VIE au sein du pôle contrôle interne de Carrefour Belgique, environnement multi-départements, référentiel COSO.",
+          "task": "Piloter des missions de contrôle interne fondées sur les risques sur un périmètre de 15 départements.",
+          "action": "Conduite de 7 missions : entretiens, tests de contrôle, échantillonnage, identification des faiblesses, analyse des causes racines, suivi des plans de remédiation.",
+          "result": "Taux de mise en œuvre des plans de remédiation de 80 %. Contribution aux workshops inter-pays Sapin II. (résultat qualitatif à préciser en entretien)"
+        }
+      ],
+      "questions": [
+        "Quelle est la maturité actuelle du dispositif de contrôle interne au sein du groupe, et quelles sont les priorités de l'équipe pour les 12 prochains mois ?",
+        "Comment s'articule la relation entre l'équipe Risk & Compliance et l'Audit Groupe dans le suivi des recommandations ?",
+        "Les déplacements internationaux 3-4 fois par an sont-ils planifiés longtemps à l'avance ou liés à des missions ponctuelles ?"
+      ],
+      "checklist": [
+        "Préparer un pitch de présentation de 3 minutes avec fil conducteur clair : banque → distribution → contrôle interne → Norauto.",
+        "Rechercher le nom exact du Compliance Officer et le périmètre géographique couvert par l'équipe Risk & Compliance.",
+        "Préparer une réponse à 'Pourquoi l'automobile ?' articulée sur la complexité opérationnelle et la dimension internationale."
+      ]
+    },
+    "manager": {
+      "risk": {
+        "main": "Avec 7 missions sur ~2 ans, le manager pourrait douter de la profondeur technique et de la capacité à mener des missions complexes en autonomie complète.",
+        "response": "Les 7 missions incluent cartographie des risques, RCSA sur 15 départements et suivi de remédiation à 80 % : c'est une autonomie opérationnelle réelle, pas une assistance."
+      },
+      "company": {
+        "title": "Ce que le manager opérationnel attend de vous dès le premier mois",
+        "points": [
+          "L'équipe compte 4 personnes : le manager attend une montée en autonomie rapide sur les missions de contrôle, sans phase d'accompagnement prolongée.",
+          "Le poste implique de déployer et harmoniser le contrôle interne selon les standards groupe : connaissance du référentiel COSO et capacité à produire des recommandations actionnables sont critiques.",
+          "Le suivi des plans d'action inclut les recommandations de tiers (Audit Groupe, Commissaires aux Comptes) : capacité à lire et prioriser des livrables d'audit externe attendue.",
+          "À clarifier en entretien : les outils de gestion des risques et de reporting utilisés par l'équipe (GRC, Excel, autre)."
+        ]
+      },
+      "evaluation": [
+        "Capacité à mener une mission de contrôle de bout en bout : cadrage, terrain, rapport, suivi — sans supervision constante.",
+        "Solidité technique sur le référentiel COSO et la méthodologie de tests de contrôle.",
+        "Capacité à challenger des équipes opérationnelles et à formuler des recommandations réalistes et acceptées."
+      ],
+      "realJob": {
+        "reality": "Poste CDI cadre 38h, équipe de 4 personnes, rattaché Risk & Compliance, avec déplacements internationaux 3-4 fois/an.",
+        "constraint": "Environnement multi-sites et multi-pays : exige autonomie, adaptabilité et capacité à travailler sans processus entièrement standardisés.",
+        "implication": "Votre expérience VIE à Carrefour Belgique (périmètre 15 départements, workshops inter-pays) est directement transposable à ce contexte."
+      },
+      "hiddenEvaluation": {
+        "question": "Décrivez une mission de contrôle où vos recommandations ont été contestées. Comment avez-vous géré la situation ?",
+        "realTest": "Le manager teste la capacité à maintenir une position technique sous pression tout en préservant la relation avec l'audité.",
+        "badAnswer": "J'ai expliqué pourquoi la recommandation était nécessaire et le responsable a fini par accepter. Les règles sont les règles.",
+        "goodAnswer": "J'ai présenté les faits et le risque sous-jacent. Quand la résistance persiste, je propose une alternative de remédiation partielle avec un délai, pour avancer plutôt que bloquer."
+      },
+      "perceptionRisks": {
+        "risk": "Le manager pourrait percevoir un profil 'analyste' solide mais pas encore 'pilote de mission' capable de gérer la complexité terrain.",
+        "why": "Dans une équipe de 4, chaque membre doit être opérationnel et crédible face aux directions métiers dès les premières semaines.",
+        "fix": "Chez Carrefour Belgique, j'ai conduit des missions seule, de la phase terrain au rapport final. Je suis habituée à tenir le cap sans filet."
+      },
+      "scenario": {
+        "situation": "Un responsable de département conteste votre évaluation d'une faiblesse de contrôle et refuse de valider le plan de remédiation proposé.",
+        "badPosture": "Insister sur la conformité réglementaire sans proposer d'alternative, créer un blocage qui remonte à la hiérarchie.",
+        "goodPosture": "Reprendre les faits factuels, proposer une remédiation alternative ou phasée, documenter la position du responsable et escalader si nécessaire.",
+        "line": "Je présente les faits, je propose des options, et si le désaccord persiste, je documente et j'escalade de manière structurée."
+      },
+      "requirements": [
+        {
+          "requirement": "Évaluer l'efficacité des dispositifs, mener des contrôles et proposer des recommandations.",
+          "proof": "7 missions COSO menées chez Carrefour Belgique : entretiens, tests de contrôle, échantillonnage, recommandations, suivi de remédiation à 80 %.",
+          "gap": "Aucun écart identifié sur la méthode. La profondeur sectorielle automobile reste à démontrer.",
+          "gapLevel": "none",
+          "oralResponse": "Chez Carrefour Belgique, j'ai mené 7 missions de A à Z selon le référentiel COSO : cadrage du risque, tests terrain, rédaction du rapport et suivi jusqu'à 80 % de mise en œuvre."
+        },
+        {
+          "requirement": "Contribuer à la cartographie des risques et à la définition de la feuille de route contrôle interne.",
+          "proof": "Coordination d'exercices RCSA sur 15 départements explicitement mentionnée dans le CV.",
+          "gap": "La fiche de poste mentionne la définition de la feuille de route groupe : niveau de contribution stratégique supérieur à ce qui est visible dans le CV.",
+          "gapLevel": "partial",
+          "oralResponse": "J'ai coordonné les exercices RCSA sur 15 départements chez Carrefour Belgique. Je n'ai pas encore défini une feuille de route groupe seule, mais j'ai contribué à la construction de la cartographie des risques et je suis prête à progresser sur cet axe."
+        }
+      ],
+      "scripts": [
+        "Ma méthode sur une mission : je commence par cadrer le risque avec le métier, je définis un plan de test, je mène le terrain, et je produis un rapport avec des recommandations hiérarchisées. Chez Carrefour Belgique, cette méthode m'a permis d'atteindre 80 % de mise en œuvre des plans de remédiation.",
+        "Ce qui me distingue d'un profil purement audit, c'est que je m'assure que les recommandations sont opérationnellement réalistes. Une recommandation que personne ne met en œuvre ne sert à rien. Je travaille avec les équipes terrain pour que ça tienne."
+      ],
+      "stars": [
+        {
+          "title": "RCSA 15 départements Carrefour",
+          "situation": "Coordination des exercices d'évaluation des risques et RCSA sur un périmètre de 15 départements chez Carrefour Belgique.",
+          "task": "Structurer et animer le processus RCSA, recueillir les évaluations des départements, consolider les résultats.",
+          "action": "Coordination des échanges avec les référents de chaque département, structuration de la collecte, consolidation et présentation au management.",
+          "result": "Cartographie des risques opérationnels actualisée sur l'ensemble du périmètre. (résultat à préciser en entretien)"
+        },
+        {
+          "title": "KYC/EDD dossiers complexes HSBC",
+          "situation": "Corporate Relationship Manager chez HSBC France, portefeuille de ~200 PME, responsabilité des contrôles KYC, CDD et EDD.",
+          "task": "Réaliser des contrôles KYC et EDD y compris sur des dossiers complexes, identifier et remonter les anomalies.",
+          "action": "Instruction des dossiers selon les politiques de risque, refus de dossiers hors seuils, remontée des anomalies dans le dispositif trois lignes de défense.",
+          "result": "Maintien de la conformité du portefeuille. Refus de dossiers documentés. (résultat quantitatif à préciser en entretien)"
+        }
+      ],
+      "questions": [
+        "Comment sont priorisées les missions de contrôle dans l'équipe : sur la base d'une cartographie des risques annuelle ou de sollicitations ad hoc ?",
+        "Quelle est la répartition des responsabilités entre les 4 membres de l'équipe Risk & Compliance ?",
+        "Quels sont les outils utilisés pour le suivi des plans de remédiation et le reporting au management ?"
+      ],
+      "checklist": [
+        "Préparer deux exemples concrets de missions menées en autonomie avec résultat mesurable ou observable.",
+        "Réviser la méthodologie COSO (composantes, principes) et être prêt à l'expliquer sans jargon à un interlocuteur terrain.",
+        "Préparer une réponse à 'Comment gérez-vous un audité qui conteste vos conclusions ?' avec un exemple réel."
+      ]
+    },
+    "final": {
+      "risk": {
+        "main": "Le décisionnaire final pourrait percevoir un profil d'exécutante solide mais sans vision sur la structuration ou l'évolution d'une fonction contrôle interne.",
+        "response": "La contribution aux workshops inter-pays Sapin II et la coordination RCSA multi-départements montrent une capacité à travailler au niveau dispositif, pas seulement mission par mission."
+      },
+      "company": {
+        "title": "Enjeux stratégiques Risk & Compliance pour le groupe Norauto",
+        "points": [
+          "Dans un groupe multi-pays du secteur automobile, le contrôle interne contribue directement à la sécurisation des processus financiers et extra-financiers : comprendre les enjeux ESG et extra-financiers est un plus.",
+          "La fiche de poste mentionne la contribution au Compliance Officer sur les programmes de conformité : le poste a une dimension conformité réglementaire, pas seulement contrôle opérationnel.",
+          "La culture du contrôle interne est explicitement mentionnée comme objectif : la capacité à influencer sans autorité hiérarchique est un critère de sélection probable.",
+          "À clarifier en entretien : le niveau de reporting attendu (COMEX, Audit Groupe, Commissaires aux Comptes) et la fréquence des interactions avec les instances de gouvernance."
+        ]
+      },
+      "evaluation": [
+        "Maturité et posture : est-ce que la candidate comprend les enjeux de gouvernance et de reporting aux instances de direction ?",
+        "Capacité à contribuer à la structuration d'un dispositif, pas seulement à l'exécuter.",
+        "Vision de son propre développement dans le poste et projection à 2-3 ans dans la fonction."
+      ],
+      "realJob": {
+        "reality": "Poste CDI cadre 38h, équipe de 4 personnes, rattaché Risk & Compliance, avec déplacements internationaux 3-4 fois/an.",
+        "constraint": "Environnement multi-sites et multi-pays : exige autonomie, adaptabilité et capacité à travailler sans processus entièrement standardisés.",
+        "implication": "Votre expérience VIE à Carrefour Belgique (périmètre 15 départements, workshops inter-pays) est directement transposable à ce contexte."
+      },
+      "hiddenEvaluation": {
+        "question": "Selon vous, quels sont les principaux risques d'un groupe comme Norauto dans les prochaines années ?",
+        "realTest": "Le décisionnaire teste la maturité d'analyse et la capacité à raisonner en termes de risques d'entreprise, pas seulement de contrôles internes techniques.",
+        "badAnswer": "Les risques opérationnels et financiers sont toujours importants. Il faut aussi penser à la conformité réglementaire.",
+        "goodAnswer": "Dans un groupe multi-pays du secteur automobile, je vois trois axes : les risques liés à la chaîne d'approvisionnement, les enjeux de conformité extra-financière croissants, et les risques de cohérence des contrôles dans des entités aux maturités différentes."
+      },
+      "perceptionRisks": {
+        "risk": "Le décisionnaire pourrait considérer que le profil manque encore de recul stratégique pour contribuer à la définition de la feuille de route groupe.",
+        "why": "Dans une équipe de 4, chaque membre peut être amené à interagir avec des dirigeants et des instances de gouvernance : la posture senior est attendue.",
+        "fix": "Je n'ai pas encore défini une feuille de route groupe seule, mais j'ai contribué à la construction de cartographies et à des workshops inter-pays. Je suis prête à monter en responsabilité sur cet axe."
+      },
+      "scenario": {
+        "situation": "Vous identifiez une faiblesse de contrôle significative dans une entité filiale à l'étranger, mais le management local minimise le risque.",
+        "badPosture": "Accepter la position locale pour préserver la relation, ou escalader brutalement sans avoir cherché à convaincre.",
+        "goodPosture": "Documenter le risque, évaluer son impact groupe, présenter les faits au Compliance Officer et proposer un plan de remédiation priorisé.",
+        "line": "Je documente, j'évalue l'impact au niveau groupe, et je porte le sujet aux bons interlocuteurs avec des éléments factuels."
+      },
+      "requirements": [
+        {
+          "requirement": "Sensibiliser et accompagner les équipes à la culture du contrôle interne et de la gestion des risques.",
+          "proof": "Contribution à des workshops inter-pays dans le cadre de la loi Sapin II explicitement mentionnée dans le CV.",
+          "gap": "Le CV ne documente pas de programme de formation ou de sensibilisation structuré conduit en autonomie : à enrichir oralement.",
+          "gapLevel": "partial",
+          "oralResponse": "J'ai contribué à des workshops inter-pays Sapin II chez Carrefour Belgique. J'ai également adapté en permanence mon discours pour que les équipes opérationnelles comprennent les enjeux contrôle, sans jargon."
+        },
+        {
+          "requirement": "Contribuer à la définition des programmes et dispositifs de conformité en lien avec le Compliance Officer.",
+          "proof": "Expérience conformité (KYC/EDD à HSBC, Sapin II chez Carrefour Belgique) et expérience RCSA : base solide pour contribuer à un programme de conformité.",
+          "gap": "Aucune expérience de définition autonome d'un programme de conformité : rôle contributif, pas de pilotage complet.",
+          "gapLevel": "partial",
+          "oralResponse": "Je n'ai pas encore piloté seule un programme de conformité complet. En revanche, j'ai contribué à la mise en œuvre de Sapin II et j'ai une vision claire de ce qu'implique un programme structuré. Je suis prête à monter en responsabilité sur ce volet."
+        }
+      ],
+      "scripts": [
+        "Ce qui m'intéresse dans ce poste, ce n'est pas seulement exécuter des missions de contrôle. C'est contribuer à ancrer une culture du risque dans un groupe multi-pays. Chez Carrefour Belgique, j'ai vu l'impact que peut avoir un contrôle interne bien structuré sur la performance opérationnelle. Je veux construire ça à plus grande échelle.",
+        "À deux ou trois ans, je me vois capable de porter une feuille de route contrôle interne sur un périmètre international, de coordonner les missions avec les entités locales et de produire un reporting utile aux instances de gouvernance. C'est la trajectoire que ce poste permet d'emprunter."
+      ],
+      "stars": [
+        {
+          "title": "Workshops inter-pays Sapin II",
+          "situation": "Contribution à des workshops groupe et inter-pays dans le cadre de la mise en œuvre de la loi Sapin II chez Carrefour Belgique.",
+          "task": "Représenter le contrôle interne dans des ateliers multi-entités sur la conformité anti-corruption.",
+          "action": "Participation active aux workshops, contribution à l'harmonisation des approches entre entités de différents pays.",
+          "result": "Avancement du programme de conformité Sapin II sur le périmètre groupe. (résultat à préciser en entretien)"
+        }
+      ],
+      "questions": [
+        "Comment le contrôle interne interagit-il avec l'Audit Groupe et les Commissaires aux Comptes dans la gouvernance actuelle du groupe ?",
+        "Quelle est la vision du groupe pour l'évolution de la fonction Risk & Compliance à horizon 2-3 ans ?",
+        "Y a-t-il des projets en cours de structuration ou de renforcement du dispositif de contrôle interne sur certaines entités ?"
+      ],
+      "checklist": [
+        "Préparer une position sur les risques prioritaires d'un groupe multi-pays du secteur automobile (opérationnel, extra-financier, conformité).",
+        "Réfléchir à sa vision de la fonction contrôle interne dans 2-3 ans et à la contribution attendue dans ce poste.",
+        "Préparer deux ou trois questions sur la gouvernance et le reporting aux instances de direction."
+      ]
+    }
+  }
+};
 
-function toggleQA(el) { el.classList.toggle('open'); }
-function toggleEN(el) { el.classList.toggle('open'); }
-function toggleChk(el) {
-  el.classList.toggle('done');
-  el.textContent = el.classList.contains('done') ? '✓' : '';
-  event.stopPropagation();
+const tabs = document.querySelectorAll('.tab');
+const cards = document.querySelectorAll('.card[data-track]');
+const checks = document.querySelectorAll('.card[data-track] .check');
+const filts = document.querySelectorAll('.filt');
+
+const progressText = document.getElementById('progressText');
+const progressFill = document.getElementById('progressFill');
+const activeLabel = document.getElementById('activeLabel');
+const pathSummary = document.querySelector('.path-summary');
+const pathTitle = document.getElementById('pathTitle');
+const pathText = document.getElementById('pathText');
+const pathList = document.getElementById('pathList');
+const filterBar = document.getElementById('filter-bar');
+const entryState = document.getElementById('entryState');
+
+let current = null;
+let currentFilt = 'all';
+
+const pathCopy = {
+  all:{
+    title:'Toutes les cartes',
+    text:GUIDE_DATA.pathSummary.all,
+    items:[
+      ['#rh-risk','RH'],
+      ['#manager-risk','Manager opérationnel'],
+      ['#final-risk','Final round']
+    ]
+  },
+  rh:{
+    title:'Entretien RH',
+    text:GUIDE_DATA.pathSummary.rh,
+    items:[
+      ['#rh-risk','Point sensible de l’entretien'],
+      ['#rh-company',GUIDE_DATA.paths.rh.company.title],
+      ['#rh-eval','Ce que votre interlocuteur cherche à mesurer'],
+      ['#rh-realjob','La réalité probable du poste'],
+      ['#rh-hidden','Ce qu’ils évaluent vraiment'],
+      ['#rh-perception','Le doute à désamorcer'],
+      ['#rh-scenario','Scénario d’entretien'],
+      ['#rh-match','Exigences du poste : vos preuves et réponses'],
+      ['#rh-scripts','Scripts essentiels'],
+      ['#rh-star','Récits STAR à construire'],
+      ['#rh-questions','Questions à poser'],
+      ['#rh-checklist','Checklist de préparation']
+    ]
+  },
+  manager:{
+    title:'Entretien Manager',
+    text:GUIDE_DATA.pathSummary.manager,
+    items:[
+      ['#manager-risk','Point sensible de l’entretien'],
+      ['#manager-company',GUIDE_DATA.paths.manager.company.title],
+      ['#manager-eval','Ce que votre interlocuteur cherche à mesurer'],
+      ['#manager-realjob','La réalité probable du poste'],
+      ['#manager-hidden','Ce qu’ils évaluent vraiment'],
+      ['#manager-perception','Le doute à désamorcer'],
+      ['#manager-scenario','Scénario d’entretien'],
+      ['#manager-match','Exigences du poste : vos preuves et réponses'],
+      ['#manager-scripts','Scripts essentiels'],
+      ['#manager-star','Récits STAR à construire'],
+      ['#manager-questions','Questions à poser'],
+      ['#manager-checklist','Checklist de préparation']
+    ]
+  },
+  final:{
+    title:'Final round',
+    text:GUIDE_DATA.pathSummary.final,
+    items:[
+      ['#final-risk','Point sensible de l’entretien'],
+      ['#final-company',GUIDE_DATA.paths.final.company.title],
+      ['#final-eval','Ce que votre interlocuteur cherche à mesurer'],
+      ['#final-realjob','La réalité probable du poste'],
+      ['#final-hidden','Ce qu’ils évaluent vraiment'],
+      ['#final-perception','Le doute à désamorcer'],
+      ['#final-scenario','Scénario d’entretien'],
+      ['#final-match','Exigences du poste : vos preuves et réponses'],
+      ['#final-scripts','Scripts essentiels'],
+      ['#final-star','Récits STAR à construire'],
+      ['#final-questions','Questions à poser'],
+      ['#final-checklist','Checklist de préparation']
+    ]
+  }
+};
+
+function getValue(path){
+  return path.split('.').reduce((acc,key)=>acc && acc[key], GUIDE_DATA) ?? '';
 }
 
-const allSections = document.querySelectorAll('.section');
-const allLinks = document.querySelectorAll('.sb-link');
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting)
-      allLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-  });
-}, { rootMargin: '-20% 0px -60% 0px' });
-allSections.forEach(s => obs.observe(s));
+function isPlaceholder(value){
+  return typeof value === 'string' && /\{\{[^}]+\}\}/.test(value);
+}
 
-const navTabs = document.querySelectorAll('.nav-tab');
-navTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    navTabs.forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
+function safeText(value){
+  if(value === null || value === undefined) return '';
+  if(typeof value !== 'string') return value;
+  const cleaned = value.trim();
+  if(!cleaned || isPlaceholder(cleaned)) return '';
+  return cleaned;
+}
+
+function safeArray(items){
+  return (items || []).map(safeText).filter(Boolean);
+}
+
+function setText(selector, value){
+  document.querySelectorAll(selector).forEach(el=>{el.textContent = safeText(value);});
+}
+
+function renderList(selector, items){
+  document.querySelectorAll(selector).forEach(list=>{
+    list.textContent = '';
+    safeArray(items).forEach(item=>{
+      const li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+  });
+}
+
+function renderChecklist(selector, items){
+  document.querySelectorAll(selector).forEach(list=>{
+    list.textContent = '';
+    safeArray(items).forEach(item=>{
+      const li = document.createElement('li');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      li.appendChild(box);
+      li.appendChild(document.createTextNode(' ' + item));
+      list.appendChild(li);
+    });
+  });
+}
+
+function renderScripts(selector, scripts){
+  document.querySelectorAll(selector).forEach(container=>{
+    container.textContent = '';
+    safeArray(scripts).forEach(script=>{
+      const div = document.createElement('div');
+      div.className = 'script';
+      div.textContent = '“' + script + '”';
+      container.appendChild(div);
+    });
+  });
+}
+
+function renderStars(selector, stars){
+  document.querySelectorAll(selector).forEach(container=>{
+    container.textContent = '';
+    (stars || []).filter(Boolean).forEach((star,index)=>{
+      const titleValue = safeText(star.title);
+      const lines = ['situation','task','action','result'].map(key=>[key, safeText(star[key])]).filter(([,val])=>val);
+      if(!titleValue && !lines.length) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'story';
+      const title = document.createElement('h4');
+      title.textContent = `${index + 1}. ${titleValue || 'Récit à construire'}`;
+      wrapper.appendChild(title);
+      lines.forEach(([key,val])=>{
+        const p = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = key.charAt(0).toUpperCase() + key.slice(1) + '.';
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(' ' + val));
+        wrapper.appendChild(p);
+      });
+      container.appendChild(wrapper);
+    });
+  });
+}
+
+function renderDecodeRows(container, rows){
+  container.textContent = '';
+  const wrapper = document.createElement('div');
+  wrapper.className = 'decode-block';
+  rows.map(row=>({...row, value:safeText(row.value)})).filter(row=>row.value).forEach(row=>{
+    const item = document.createElement('div');
+    item.className = 'decode-row';
+    const kicker = document.createElement('div');
+    kicker.className = 'decode-kicker';
+    kicker.textContent = row.label;
+    const text = document.createElement('div');
+    text.className = 'decode-text' + (row.className ? ' ' + row.className : '');
+    text.textContent = row.value;
+    item.appendChild(kicker);
+    item.appendChild(text);
+    wrapper.appendChild(item);
+  });
+  container.appendChild(wrapper);
+}
+
+function renderRealJob(selector, data){
+  document.querySelectorAll(selector).forEach(container=>{
+    if(!data) return;
+    renderDecodeRows(container, [
+      {label:'Réalité probable', value:data.reality},
+      {label:'Contrainte terrain', value:data.constraint},
+      {label:'Ce que cela implique pour vous', value:data.implication}
+    ]);
+  });
+}
+
+function renderHiddenEvaluation(selector, data){
+  document.querySelectorAll(selector).forEach(container=>{
+    if(!data) return;
+    renderDecodeRows(container, [
+      {label:'Question probable', value:data.question},
+      {label:'Ce qu’ils testent vraiment', value:data.realTest},
+      {label:'Mauvaise réponse typique', value:data.badAnswer, className:'bad-answer'},
+      {label:'Réponse crédible', value:data.goodAnswer, className:'good-answer'}
+    ]);
+  });
+}
+
+function renderPerception(selector, data){
+  document.querySelectorAll(selector).forEach(container=>{
+    if(!data) return;
+    renderDecodeRows(container, [
+      {label:'Doute possible', value:data.risk},
+      {label:'Pourquoi c’est dangereux', value:data.why},
+      {label:'Correction orale', value:data.fix, className:'script-line'}
+    ]);
+  });
+}
+
+function renderScenario(selector, data){
+  document.querySelectorAll(selector).forEach(container=>{
+    if(!data) return;
+    renderDecodeRows(container, [
+      {label:'Situation', value:data.situation},
+      {label:'Mauvaise posture', value:data.badPosture, className:'bad-answer'},
+      {label:'Bonne posture', value:data.goodPosture, className:'good-answer'},
+      {label:'Phrase à utiliser', value:data.line, className:'script-line'}
+    ]);
+  });
+}
+
+function renderRequirements(selector, requirements){
+  document.querySelectorAll(selector).forEach(container=>{
+    container.textContent = '';
+    (requirements || []).filter(Boolean).forEach((req,index)=>{
+      const requirement = safeText(req.requirement);
+      const proof = safeText(req.proof);
+      const gap = safeText(req.gap);
+      const oralResponse = safeText(req.oralResponse);
+      if(!requirement && !proof && !gap && !oralResponse) return;
+      const details = document.createElement('details');
+      details.className = 'exigence';
+      if(index === 0) details.open = true;
+      const summary = document.createElement('summary');
+      summary.className = 'exigence-summary';
+      const reqTitle = document.createElement('span');
+      reqTitle.textContent = requirement || 'Exigence à préciser';
+      const chevron = document.createElement('span');
+      chevron.className = 'exigence-chevron';
+      chevron.textContent = '▾';
+      summary.appendChild(reqTitle);
+      summary.appendChild(chevron);
+      const body = document.createElement('div');
+      body.className = 'exigence-body';
+      [['Preuve', proof], ['Gap', gap, req.gapLevel || 'partial']].filter(([,val])=>val).forEach(([key,val,level])=>{
+        const row = document.createElement('div');
+        row.className = 'exigence-row';
+        const k = document.createElement('div');
+        k.className = 'exigence-key';
+        k.textContent = key;
+        const v = document.createElement('div');
+        v.className = 'exigence-val';
+        if(key === 'Gap'){
+          const span = document.createElement('span');
+          span.className = `exigence-gap-${level}`;
+          span.textContent = val;
+          v.appendChild(span);
+        } else {
+          v.textContent = val;
+        }
+        row.appendChild(k);
+        row.appendChild(v);
+        body.appendChild(row);
+      });
+      if(oralResponse){
+        const oral = document.createElement('div');
+        oral.className = 'exigence-oral';
+        oral.textContent = '“' + oralResponse + '”';
+        body.appendChild(oral);
+      }
+      details.appendChild(summary);
+      details.appendChild(body);
+      container.appendChild(details);
+    });
+  });
+}
+
+function dynamicContentFor(card){
+  const dynamicSelectors = '[data-field], [data-list], [data-checklist], [data-scripts], [data-stars], [data-requirements], [data-realjob], [data-hidden-eval], [data-perception], [data-scenario]';
+  return Array.from(card.querySelectorAll(dynamicSelectors)).map(el=>el.textContent.replace(/\s+/g,' ').trim()).filter(Boolean).join(' ');
+}
+
+function markEmptyCards(){
+  document.querySelectorAll('.card[data-track]').forEach(card=>{
+    const content = dynamicContentFor(card);
+    if(content.length < 3) card.classList.add('empty-card','hidden');
+  });
+}
+
+function hydrate(){
+  document.querySelectorAll('[data-field]').forEach(el=>{
+    el.textContent = safeText(getValue(el.dataset.field));
+  });
+
+  renderList('[data-list="priorities"]', GUIDE_DATA.priorities);
+  renderList('[data-list="risks"]', GUIDE_DATA.risks);
+
+  ['rh','manager','final'].forEach(path=>{
+    renderList(`[data-list="paths.${path}.company.points"]`, GUIDE_DATA.paths[path].company.points);
+    renderList(`[data-list="paths.${path}.evaluation"]`, GUIDE_DATA.paths[path].evaluation);
+    renderRealJob(`[data-realjob="paths.${path}.realJob"]`, GUIDE_DATA.paths[path].realJob);
+    renderHiddenEvaluation(`[data-hidden-eval="paths.${path}.hiddenEvaluation"]`, GUIDE_DATA.paths[path].hiddenEvaluation);
+    renderPerception(`[data-perception="paths.${path}.perceptionRisks"]`, GUIDE_DATA.paths[path].perceptionRisks);
+    renderScenario(`[data-scenario="paths.${path}.scenario"]`, GUIDE_DATA.paths[path].scenario);
+    renderRequirements(`[data-requirements="paths.${path}.requirements"]`, GUIDE_DATA.paths[path].requirements);
+    renderScripts(`[data-scripts="paths.${path}.scripts"]`, GUIDE_DATA.paths[path].scripts);
+    renderStars(`[data-stars="paths.${path}.stars"]`, GUIDE_DATA.paths[path].stars);
+    renderList(`[data-list="paths.${path}.questions"]`, GUIDE_DATA.paths[path].questions);
+    renderChecklist(`[data-checklist="paths.${path}.checklist"]`, GUIDE_DATA.paths[path].checklist);
+  });
+}
+
+function visibleCards(){
+  return Array.from(cards).filter(card=>
+    (current === 'all' || card.dataset.track === current) &&
+    !card.classList.contains('hidden') &&
+    !card.classList.contains('empty-card') &&
+    !card.dataset.context
+  );
+}
+
+function applyFilt(){
+  if(current === null){
+    updateProgress();
+    return;
+  }
+
+  cards.forEach(card=>{
+    if(card.classList.contains('empty-card')){
+      card.classList.add('hidden');
+      return;
+    }
+    const inTrack = current === 'all' || card.dataset.track === current;
+    if(!inTrack){
+      card.classList.add('hidden');
+      return;
+    }
+
+    if(currentFilt === 'all'){
+      card.classList.remove('hidden');
+      return;
+    }
+
+    const hasLevel = card.querySelector(`.badge.${currentFilt}`);
+    card.classList.toggle('hidden', !hasLevel);
+  });
+
+  updateProgress();
+}
+
+function updateProgress(){
+  const visible = visibleCards();
+  const read = visible.filter(card=>{
+    const check = card.querySelector('.check');
+    return check && check.checked;
+  }).length;
+  const total = visible.length;
+
+  const essentialVisible = Array.from(cards).filter(card=>
+    (current === 'all' || card.dataset.track === current) &&
+    !card.classList.contains('empty-card') &&
+    !card.dataset.context &&
+    card.querySelector('.badge.essential')
+  );
+  const essentialRead = essentialVisible.filter(card=>{
+    const check = card.querySelector('.check');
+    return check && check.checked;
+  }).length;
+  const essentialTotal = essentialVisible.length;
+
+  progressText.textContent = `${essentialRead} / ${essentialTotal} essentiels · ${read} / ${total} au total`;
+  progressFill.style.width = essentialTotal ? `${Math.round((essentialRead / essentialTotal) * 100)}%` : '0%';
+
+  cards.forEach(card=>{
+    const check = card.querySelector('.check');
+    card.classList.toggle('read', !!(check && check.checked));
+  });
+}
+
+function getPathItems(filter){
+  if(filter === 'all'){
+    return [['#rh-risk','RH'], ['#manager-risk','Manager opérationnel'], ['#final-risk','Final round']];
+  }
+  return Array.from(document.querySelectorAll(`.card[data-track="${filter}"]`))
+    .filter(card=>!card.classList.contains('empty-card'))
+    .map(card=>[`#${card.id}`, card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : 'Section'])
+    .filter(([,label])=>label);
+}
+
+function updateSummary(filter){
+  if(filter === null) return;
+  const data = pathCopy[filter];
+  pathTitle.textContent = safeText(data.title);
+  pathText.textContent = safeText(data.text);
+  pathList.classList.toggle('round-list', filter === 'all');
+  pathList.textContent = '';
+  getPathItems(filter).forEach(([href,label])=>{
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = href;
+    a.textContent = label;
+    li.appendChild(a);
+    pathList.appendChild(li);
+  });
+}
+
+function setFilter(filter){
+  current = filter;
+  document.body.classList.toggle('show-all', filter === 'all');
+  tabs.forEach(tab=>tab.classList.toggle('active', filter !== null && tab.dataset.filter === filter));
+
+  if(filter === null){
+    cards.forEach(card=>card.classList.add('hidden'));
+    if(pathSummary) pathSummary.style.display = 'none';
+    if(filterBar) filterBar.style.display = 'none';
+    document.getElementById('cards').style.display = 'none';
+    if(entryState) entryState.style.display = 'block';
+    activeLabel.textContent = "Choisissez un type d'entretien pour commencer";
+    updateProgress();
+    return;
+  }
+
+  if(entryState) entryState.style.display = 'none';
+  if(pathSummary) pathSummary.style.display = 'grid';
+  if(filterBar) filterBar.style.display = 'flex';
+    document.getElementById('cards').style.display = '';
+
+  cards.forEach(card=>{
+    const show = !card.classList.contains('empty-card') && (filter === 'all' || card.dataset.track === filter);
+    card.classList.toggle('hidden', !show);
+  });
+
+  activeLabel.textContent = pathCopy[filter].title;
+  updateSummary(filter);
+  applyFilt();
+}
+
+tabs.forEach(tab=>tab.addEventListener('click',()=>setFilter(tab.dataset.filter)));
+
+filts.forEach(f=>f.addEventListener('click',()=>{
+  currentFilt = f.dataset.filt;
+  filts.forEach(btn=>btn.classList.remove('active'));
+  f.classList.add('active');
+  applyFilt();
+}));
+
+checks.forEach(check=>check.addEventListener('change',updateProgress));
+
+cards.forEach(card=>{
+  const check = card.querySelector('.check');
+  if(!check) return;
+
+  card.addEventListener('click',event=>{
+    if(event.target.closest('a,button,input,textarea,summary,details,label')) return;
+    check.checked = !check.checked;
+    updateProgress();
   });
 });
+
+
+function initNotesPersistence(){
+  document.querySelectorAll('textarea').forEach(field=>{
+    const key = `prepframe-note-${field.id}`;
+    const saved = localStorage.getItem(key);
+    if(saved) field.value = saved;
+    field.addEventListener('input',()=>localStorage.setItem(key, field.value));
+  });
+}
+
+function initPdfExport(){
+  const pdfBtn = document.getElementById('downloadPdfBtn');
+  if(!pdfBtn) return;
+  pdfBtn.addEventListener('click', async ()=>{
+    setFilter('all');
+    document.querySelectorAll('details').forEach(detail=>{ detail.open = true; });
+    document.body.classList.add('pdf-mode');
+    const element = document.querySelector('.page');
+    const filenameParts = [safeText(GUIDE_DATA.meta.company), safeText(GUIDE_DATA.meta.role)].filter(Boolean).join(' - ').replace(/[\/:*?"<>|]/g,'') || 'prepframe-guide';
+    const opt = { margin:0.35, filename:'Guide-de-preparation.pdf', image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2,useCORS:true,backgroundColor:'#F5F1EA'}, jsPDF:{unit:'in',format:'a4',orientation:'portrait'}, pagebreak:{mode:['avoid-all','css','legacy']} };
+    try{
+      if(window.html2pdf) await html2pdf().set(opt).from(element).save();
+      else window.print();
+    } finally {
+      document.body.classList.remove('pdf-mode');
+    }
+  });
+}
+
+hydrate();
+markEmptyCards();
+initNotesPersistence();
+initPdfExport();
+setFilter(null);
 </script>
 </body>
 </html>
